@@ -1,7 +1,7 @@
 {
   "format": "pocketdaw.sample-catalog",
   "version": 1,
-  "built": "2026-11-26",
+  "built": "2026-11-28",
   "projects": [
     {
       "id": "p_remote_afro-latin-patterns",
@@ -25,6 +25,12 @@
       "id": "p_remote_ukulele-voicing",
       "name": "Ukulele Voicing",
       "parentId": "p_builtin_chordprogs",
+      "forKind": "pitched"
+    },
+    {
+      "id": "p_remote_bass-lines",
+      "name": "Bass Lines",
+      "parentId": "p_builtin_samples",
       "forKind": "pitched"
     }
   ],
@@ -432,6 +438,226 @@
       }
     },
     {
+      "id": "song_remote_2-3-cascara",
+      "name": "2-3 Cascara",
+      "folder": "p_remote_afro-latin-patterns",
+      "version": "1.0.0",
+      "file": "samples/2-3-cascara-1_0_0.json",
+      "bytes": 661,
+      "bpm": 100,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 1,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 10,
+      "requires": [
+        "bigrusty"
+      ],
+      "description": "The 2-3 cascara on Big Rusty's Shell Click: the rumba clave plus five fill strokes, ten a bar, louder where it meets the clave",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 1,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 1,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.125,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.25,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.3125,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.4375,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.5,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.625,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.6875,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.8125,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.9375,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              }
+            ],
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_3-2-cascara",
+      "name": "3-2 Cascara",
+      "folder": "p_remote_afro-latin-patterns",
+      "version": "1.0.0",
+      "file": "samples/3-2-cascara-1_0_0.json",
+      "bytes": 661,
+      "bpm": 100,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 1,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 10,
+      "requires": [
+        "bigrusty"
+      ],
+      "description": "The 3-2 cascara on Big Rusty's Shell Click: the rumba clave plus five fill strokes, ten a bar, louder where it meets the clave",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 1,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 1,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.125,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.1875,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.3125,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.4375,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.5,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.625,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.75,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.8125,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              },
+              {
+                "x": 0.9375,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 32
+              }
+            ],
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
       "id": "song_remote_afrobeat-1",
       "name": "Afrobeat 1",
       "folder": "p_builtin_fullloops",
@@ -603,6 +829,262 @@
               }
             ],
             "count": 21
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_baiao",
+      "name": "Baião",
+      "folder": "p_builtin_fullloops",
+      "version": "1.0.0",
+      "file": "samples/baiao-1_0_0.json",
+      "bytes": 599,
+      "bpm": 128,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 1,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 6,
+      "requires": [
+        "bigrusty"
+      ],
+      "description": "The zabumba on the kick (1, the a-of-1, 3, the a-of-3) and a cross-stick on the and-of-2 and the and-of-4, on Big Rusty",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 1,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 1,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.0625,
+                "y": 0.5416666666666667,
+                "p": 36
+              },
+              {
+                "x": 0.1875,
+                "w": 0.0625,
+                "y": 0.5416666666666667,
+                "p": 36
+              },
+              {
+                "x": 0.375,
+                "w": 0.0625,
+                "y": 0.45833333333333337,
+                "p": 37
+              },
+              {
+                "x": 0.5,
+                "w": 0.0625,
+                "y": 0.5416666666666667,
+                "p": 36
+              },
+              {
+                "x": 0.6875,
+                "w": 0.0625,
+                "y": 0.5416666666666667,
+                "p": 36
+              },
+              {
+                "x": 0.875,
+                "w": 0.0625,
+                "y": 0.45833333333333337,
+                "p": 37
+              }
+            ],
+            "count": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_baiao-triangle-and-pandeiro",
+      "name": "Baião Triangle and Pandeiro",
+      "folder": "p_remote_afro-latin-patterns",
+      "version": "1.0.0",
+      "file": "samples/baiao-triangle-and-pandeiro-1_0_0.json",
+      "bytes": 892,
+      "bpm": 128,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 1,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 20,
+      "requires": [
+        "virtperc"
+      ],
+      "description": "Triangle in 16ths, open on the and of each beat and muted between, with tambourine on the off-beats, on Virt Percussion",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 1,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 1,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0.00078125,
+                "w": 0.0625,
+                "y": 0.03703703703703709,
+                "p": 80
+              },
+              {
+                "x": 0.062239583333333334,
+                "w": 0.0625,
+                "y": 0.03703703703703709,
+                "p": 80
+              },
+              {
+                "x": 0.12447916666666667,
+                "w": 0.0625,
+                "y": 0,
+                "p": 81
+              },
+              {
+                "x": 0.125,
+                "w": 0.0625,
+                "y": 1,
+                "p": 54
+              },
+              {
+                "x": 0.18645833333333334,
+                "w": 0.0625,
+                "y": 0.03703703703703709,
+                "p": 80
+              },
+              {
+                "x": 0.25,
+                "w": 0.0625,
+                "y": 0.03703703703703709,
+                "p": 80
+              },
+              {
+                "x": 0.31276041666666665,
+                "w": 0.0625,
+                "y": 0.03703703703703709,
+                "p": 80
+              },
+              {
+                "x": 0.37421875,
+                "w": 0.0625,
+                "y": 0,
+                "p": 81
+              },
+              {
+                "x": 0.375,
+                "w": 0.0625,
+                "y": 1,
+                "p": 54
+              },
+              {
+                "x": 0.43854166666666666,
+                "w": 0.0625,
+                "y": 0.03703703703703709,
+                "p": 80
+              },
+              {
+                "x": 0.4986979166666667,
+                "w": 0.0625,
+                "y": 0.03703703703703709,
+                "p": 80
+              },
+              {
+                "x": 0.5625,
+                "w": 0.0625,
+                "y": 0.03703703703703709,
+                "p": 80
+              },
+              {
+                "x": 0.625,
+                "w": 0.0625,
+                "y": 1,
+                "p": 54
+              },
+              {
+                "x": 0.6255208333333333,
+                "w": 0.0625,
+                "y": 0,
+                "p": 81
+              },
+              {
+                "x": 0.68828125,
+                "w": 0.0625,
+                "y": 0.03703703703703709,
+                "p": 80
+              },
+              {
+                "x": 0.75078125,
+                "w": 0.0625,
+                "y": 0.03703703703703709,
+                "p": 80
+              },
+              {
+                "x": 0.8119791666666667,
+                "w": 0.0625,
+                "y": 0.03703703703703709,
+                "p": 80
+              },
+              {
+                "x": 0.8744791666666667,
+                "w": 0.0625,
+                "y": 0,
+                "p": 81
+              },
+              {
+                "x": 0.875,
+                "w": 0.0625,
+                "y": 1,
+                "p": 54
+              },
+              {
+                "x": 0.9375,
+                "w": 0.0625,
+                "y": 0.03703703703703709,
+                "p": 80
+              }
+            ],
+            "count": 20
           }
         ]
       }
@@ -1344,6 +1826,738 @@
       }
     },
     {
+      "id": "song_remote_campana",
+      "name": "Campana",
+      "folder": "p_remote_afro-latin-patterns",
+      "version": "1.0.0",
+      "file": "samples/campana-1_0_0.json",
+      "bytes": 567,
+      "bpm": 128,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 1,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 6,
+      "requires": [
+        "virtperc"
+      ],
+      "description": "The mambo cowbell: 1, 2, the and-of-2, 3, 4 and its and, the downbeats louder, on Virt Percussion",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 1,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 1,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 56
+              },
+              {
+                "x": 0.25,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 56
+              },
+              {
+                "x": 0.375,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 56
+              },
+              {
+                "x": 0.5,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 56
+              },
+              {
+                "x": 0.75,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 56
+              },
+              {
+                "x": 0.875,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 56
+              }
+            ],
+            "count": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_clave-bass-i-vii-vi-v7",
+      "name": "Clave Bass i-VII-VI-V7",
+      "folder": "p_remote_bass-lines",
+      "version": "1.0.0",
+      "file": "samples/clave-bass-i-vii-vi-v7-1_0_0.json",
+      "bytes": 947,
+      "bpm": 128,
+      "key": 9,
+      "scaleId": "naturalMinor",
+      "bars": 4,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "teal"
+      ],
+      "noteCount": 20,
+      "requires": [
+        "fingeryr"
+      ],
+      "description": "A bass line on the 3-2 clave in A minor, Am–G–F–E7, on Finger Bass YR: root, root, root, fifth, root in each bar",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 4,
+        "key": 9,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 9,
+            "mode": "minor",
+            "bars": 4,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "teal",
+            "kind": "pitched",
+            "family": "bass",
+            "category": "bass",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.045572916666666664,
+                "y": 0.5833333333333333,
+                "p": 33
+              },
+              {
+                "x": 0.046875,
+                "w": 0.045572916666666664,
+                "y": 0.5833333333333333,
+                "p": 33
+              },
+              {
+                "x": 0.09375,
+                "w": 0.045572916666666664,
+                "y": 0.5833333333333333,
+                "p": 33
+              },
+              {
+                "x": 0.15625,
+                "w": 0.029947916666666668,
+                "y": 0,
+                "p": 40
+              },
+              {
+                "x": 0.1875,
+                "w": 0.061197916666666664,
+                "y": 0.5833333333333333,
+                "p": 33
+              },
+              {
+                "x": 0.25,
+                "w": 0.045572916666666664,
+                "y": 0.75,
+                "p": 31
+              },
+              {
+                "x": 0.296875,
+                "w": 0.045572916666666664,
+                "y": 0.75,
+                "p": 31
+              },
+              {
+                "x": 0.34375,
+                "w": 0.045572916666666664,
+                "y": 0.75,
+                "p": 31
+              },
+              {
+                "x": 0.40625,
+                "w": 0.029947916666666668,
+                "y": 0.16666666666666663,
+                "p": 38
+              },
+              {
+                "x": 0.4375,
+                "w": 0.061197916666666664,
+                "y": 0.75,
+                "p": 31
+              },
+              {
+                "x": 0.5,
+                "w": 0.045572916666666664,
+                "y": 0.9166666666666666,
+                "p": 29
+              },
+              {
+                "x": 0.546875,
+                "w": 0.045572916666666664,
+                "y": 0.9166666666666666,
+                "p": 29
+              },
+              {
+                "x": 0.59375,
+                "w": 0.045572916666666664,
+                "y": 0.9166666666666666,
+                "p": 29
+              },
+              {
+                "x": 0.65625,
+                "w": 0.029947916666666668,
+                "y": 0.33333333333333337,
+                "p": 36
+              },
+              {
+                "x": 0.6875,
+                "w": 0.061197916666666664,
+                "y": 0.9166666666666666,
+                "p": 29
+              },
+              {
+                "x": 0.75,
+                "w": 0.045572916666666664,
+                "y": 1,
+                "p": 28
+              },
+              {
+                "x": 0.796875,
+                "w": 0.045572916666666664,
+                "y": 1,
+                "p": 28
+              },
+              {
+                "x": 0.84375,
+                "w": 0.045572916666666664,
+                "y": 1,
+                "p": 28
+              },
+              {
+                "x": 0.90625,
+                "w": 0.029947916666666668,
+                "y": 0.41666666666666663,
+                "p": 35
+              },
+              {
+                "x": 0.9375,
+                "w": 0.061197916666666664,
+                "y": 1,
+                "p": 28
+              }
+            ],
+            "count": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_conga-groove-1",
+      "name": "Conga Groove 1",
+      "folder": "p_remote_afro-latin-patterns",
+      "version": "1.0.0",
+      "file": "samples/conga-groove-1-1_0_0.json",
+      "bytes": 786,
+      "bpm": 128,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 1,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 9,
+      "requires": [
+        "virtperc"
+      ],
+      "description": "A two-drum conga groove on the tumbao frame: muted tones on 1, 2, 3 and their ands (loudest on 2, where a tumbao has its slap), the tumba on the a-of-2 and the and-of-3, open tones on 4 and its and. Virt Percussion has no slap or heel-toe strokes",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 1,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 1,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0.00078125,
+                "w": 0.0625,
+                "y": 0.5833333333333333,
+                "p": 62
+              },
+              {
+                "x": 0.12473958333333333,
+                "w": 0.0625,
+                "y": 0.5833333333333333,
+                "p": 62
+              },
+              {
+                "x": 0.2484375,
+                "w": 0.0625,
+                "y": 0.5833333333333333,
+                "p": 62
+              },
+              {
+                "x": 0.37473958333333335,
+                "w": 0.0625,
+                "y": 0.5833333333333333,
+                "p": 62
+              },
+              {
+                "x": 0.43645833333333334,
+                "w": 0.0625,
+                "y": 0.41666666666666663,
+                "p": 64
+              },
+              {
+                "x": 0.5005208333333333,
+                "w": 0.0625,
+                "y": 0.5833333333333333,
+                "p": 62
+              },
+              {
+                "x": 0.6255208333333333,
+                "w": 0.0625,
+                "y": 0.41666666666666663,
+                "p": 64
+              },
+              {
+                "x": 0.7505208333333333,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 63
+              },
+              {
+                "x": 0.87421875,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 63
+              }
+            ],
+            "count": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_electronic-beat-1",
+      "name": "Electronic Beat 1",
+      "folder": "p_builtin_fullloops",
+      "version": "1.0.0",
+      "file": "samples/electronic-beat-1-1_0_0.json",
+      "bytes": 1639,
+      "bpm": 96,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 2,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 54,
+      "requires": [],
+      "description": "An 80s machine beat on the 808: kick patterns that alternate by bar, a big snare with a clap behind it, 16th hats, maracas on the off-beats, an open hat to turn the bar",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 2,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 2,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.031510416666666666,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.06197916666666667,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.0625,
+                "w": 0.03125,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.09361979166666666,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.12486979166666666,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.125,
+                "w": 0.03125,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.12630208333333334,
+                "w": 0.03125,
+                "y": 0.9117647058823529,
+                "p": 39
+              },
+              {
+                "x": 0.155859375,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.1875,
+                "w": 0.03125,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.18776041666666668,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.21875,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.25,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.2501302083333333,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.2811197916666667,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.312109375,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.3125,
+                "w": 0.03125,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.34375,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.34375,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.3743489583333333,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.375,
+                "w": 0.03125,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.3763020833333333,
+                "w": 0.03125,
+                "y": 0.9117647058823529,
+                "p": 39
+              },
+              {
+                "x": 0.40598958333333335,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.43723958333333335,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.4375,
+                "w": 0.03125,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.46875,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.5,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.5,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.53125,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.562109375,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.5625,
+                "w": 0.03125,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.594140625,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.6244791666666667,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.625,
+                "w": 0.03125,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.6263020833333334,
+                "w": 0.03125,
+                "y": 0.9117647058823529,
+                "p": 39
+              },
+              {
+                "x": 0.6557291666666667,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.6875,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.6875,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.6875,
+                "w": 0.03125,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.7186197916666667,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.75,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.75,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.7809895833333333,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.8125,
+                "w": 0.03125,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.812890625,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.8442708333333333,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.8743489583333334,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.875,
+                "w": 0.03125,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.8763020833333334,
+                "w": 0.03125,
+                "y": 0.9117647058823529,
+                "p": 39
+              },
+              {
+                "x": 0.9063802083333333,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.9375,
+                "w": 0.0625,
+                "y": 0.7058823529411764,
+                "p": 46
+              },
+              {
+                "x": 0.9375,
+                "w": 0.03125,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.9686197916666667,
+                "w": 0.03125,
+                "y": 0.8235294117647058,
+                "p": 42
+              }
+            ],
+            "count": 54
+          }
+        ]
+      }
+    },
+    {
       "id": "song_remote_funk",
       "name": "Funk",
       "folder": "p_builtin_fullloops",
@@ -1485,6 +2699,238 @@
               }
             ],
             "count": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_ganza",
+      "name": "Ganzá",
+      "folder": "p_remote_afro-latin-patterns",
+      "version": "1.0.0",
+      "file": "samples/ganza-1_0_0.json",
+      "bytes": 747,
+      "bpm": 128,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 1,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 16,
+      "requires": [
+        "virtperc"
+      ],
+      "description": "The samba shaker in 16ths, push and pull, loud on each beat and its last 16th, on Virt Percussion",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 1,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 1,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0.0010416666666666667,
+                "w": 0.057291666666666664,
+                "y": 1,
+                "p": 70
+              },
+              {
+                "x": 0.06328125,
+                "w": 0.057291666666666664,
+                "y": 0,
+                "p": 82
+              },
+              {
+                "x": 0.12447916666666667,
+                "w": 0.057291666666666664,
+                "y": 1,
+                "p": 70
+              },
+              {
+                "x": 0.18567708333333333,
+                "w": 0.057291666666666664,
+                "y": 0,
+                "p": 82
+              },
+              {
+                "x": 0.25,
+                "w": 0.057291666666666664,
+                "y": 1,
+                "p": 70
+              },
+              {
+                "x": 0.31276041666666665,
+                "w": 0.057291666666666664,
+                "y": 0,
+                "p": 82
+              },
+              {
+                "x": 0.375,
+                "w": 0.057291666666666664,
+                "y": 1,
+                "p": 70
+              },
+              {
+                "x": 0.4375,
+                "w": 0.057291666666666664,
+                "y": 0,
+                "p": 82
+              },
+              {
+                "x": 0.49947916666666664,
+                "w": 0.057291666666666664,
+                "y": 1,
+                "p": 70
+              },
+              {
+                "x": 0.5622395833333333,
+                "w": 0.057291666666666664,
+                "y": 0,
+                "p": 82
+              },
+              {
+                "x": 0.6244791666666667,
+                "w": 0.057291666666666664,
+                "y": 1,
+                "p": 70
+              },
+              {
+                "x": 0.6875,
+                "w": 0.057291666666666664,
+                "y": 0,
+                "p": 82
+              },
+              {
+                "x": 0.7502604166666667,
+                "w": 0.057291666666666664,
+                "y": 1,
+                "p": 70
+              },
+              {
+                "x": 0.8122395833333333,
+                "w": 0.057291666666666664,
+                "y": 0,
+                "p": 82
+              },
+              {
+                "x": 0.875,
+                "w": 0.057291666666666664,
+                "y": 1,
+                "p": 70
+              },
+              {
+                "x": 0.9385416666666667,
+                "w": 0.057291666666666664,
+                "y": 0,
+                "p": 82
+              }
+            ],
+            "count": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_guiro",
+      "name": "Güiro",
+      "folder": "p_remote_afro-latin-patterns",
+      "version": "1.0.0",
+      "file": "samples/guiro-1_0_0.json",
+      "bytes": 561,
+      "bpm": 128,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 1,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 6,
+      "requires": [
+        "virtperc"
+      ],
+      "description": "Long scrapes on 1 and 3, short ones on 2, the and-of-2, 4 and the and-of-4, on Virt Percussion",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 1,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 1,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.1875,
+                "y": 0.45833333333333337,
+                "p": 74
+              },
+              {
+                "x": 0.25,
+                "w": 0.0625,
+                "y": 0.5416666666666667,
+                "p": 73
+              },
+              {
+                "x": 0.375,
+                "w": 0.0625,
+                "y": 0.5416666666666667,
+                "p": 73
+              },
+              {
+                "x": 0.5,
+                "w": 0.1875,
+                "y": 0.45833333333333337,
+                "p": 74
+              },
+              {
+                "x": 0.75,
+                "w": 0.0625,
+                "y": 0.5416666666666667,
+                "p": 73
+              },
+              {
+                "x": 0.875,
+                "w": 0.0625,
+                "y": 0.5416666666666667,
+                "p": 73
+              }
+            ],
+            "count": 6
           }
         ]
       }
@@ -4572,6 +6018,230 @@
       }
     },
     {
+      "id": "song_remote_indie-drive",
+      "name": "Indie Drive",
+      "folder": "p_builtin_fullloops",
+      "version": "1.0.0",
+      "file": "samples/indie-drive-1_0_0.json",
+      "bytes": 1391,
+      "bpm": 126,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 2,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 29,
+      "requires": [
+        "bigrusty"
+      ],
+      "description": "A chorus beat that keeps pushing, on Big Rusty: kick on 1, the and-of-2, 3 and the and-of-4, snare on 2 and 4, ride bell on the beats and the ride between",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 2,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 2,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0,
+                "w": 0.0625,
+                "y": 0,
+                "p": 53
+              },
+              {
+                "x": 0.062109375,
+                "w": 0.0625,
+                "y": 0.11764705882352944,
+                "p": 51
+              },
+              {
+                "x": 0.12447916666666667,
+                "w": 0.03125,
+                "y": 0.8823529411764706,
+                "p": 38
+              },
+              {
+                "x": 0.125,
+                "w": 0.0625,
+                "y": 0,
+                "p": 53
+              },
+              {
+                "x": 0.1875,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.1875,
+                "w": 0.0625,
+                "y": 0.11764705882352944,
+                "p": 51
+              },
+              {
+                "x": 0.24973958333333332,
+                "w": 0.0625,
+                "y": 0,
+                "p": 53
+              },
+              {
+                "x": 0.25,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.312890625,
+                "w": 0.0625,
+                "y": 0.11764705882352944,
+                "p": 51
+              },
+              {
+                "x": 0.3743489583333333,
+                "w": 0.03125,
+                "y": 0.8823529411764706,
+                "p": 38
+              },
+              {
+                "x": 0.375,
+                "w": 0.0625,
+                "y": 0,
+                "p": 53
+              },
+              {
+                "x": 0.4375,
+                "w": 0.0625,
+                "y": 0.11764705882352944,
+                "p": 51
+              },
+              {
+                "x": 0.4376302083333333,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.5,
+                "w": 0.0625,
+                "y": 0,
+                "p": 53
+              },
+              {
+                "x": 0.5002604166666667,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.5625,
+                "w": 0.0625,
+                "y": 0.11764705882352944,
+                "p": 51
+              },
+              {
+                "x": 0.625,
+                "w": 0.03125,
+                "y": 0.8823529411764706,
+                "p": 38
+              },
+              {
+                "x": 0.6255208333333333,
+                "w": 0.0625,
+                "y": 0,
+                "p": 53
+              },
+              {
+                "x": 0.6875,
+                "w": 0.0625,
+                "y": 0.11764705882352944,
+                "p": 51
+              },
+              {
+                "x": 0.6877604166666667,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.749609375,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.750390625,
+                "w": 0.0625,
+                "y": 0,
+                "p": 53
+              },
+              {
+                "x": 0.8123697916666667,
+                "w": 0.03125,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.8125,
+                "w": 0.0625,
+                "y": 0.11764705882352944,
+                "p": 51
+              },
+              {
+                "x": 0.875,
+                "w": 0.03125,
+                "y": 0.8823529411764706,
+                "p": 38
+              },
+              {
+                "x": 0.8752604166666667,
+                "w": 0.0625,
+                "y": 0,
+                "p": 53
+              },
+              {
+                "x": 0.9376302083333333,
+                "w": 0.06236979166666667,
+                "y": 0.11764705882352944,
+                "p": 51
+              },
+              {
+                "x": 0.96875,
+                "w": 0.03125,
+                "y": 0.8823529411764706,
+                "p": 38
+              }
+            ],
+            "count": 29
+          }
+        ]
+      }
+    },
+    {
       "id": "song_remote_iv-i-v-vi-guitar",
       "name": "IV-I-V-vi Guitar",
       "folder": "p_remote_guitar-voicing",
@@ -5422,6 +7092,670 @@
       }
     },
     {
+      "id": "song_remote_montuno-i-vii-vi-v7",
+      "name": "Montuno i-VII-VI-V7",
+      "folder": "p_remote_piano-voicing",
+      "version": "1.0.0",
+      "file": "samples/montuno-i-vii-vi-v7-1_0_0.json",
+      "bytes": 2552,
+      "bpm": 128,
+      "key": 9,
+      "scaleId": "naturalMinor",
+      "bars": 4,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "violet"
+      ],
+      "noteCount": 85,
+      "requires": [
+        "kawaigrand"
+      ],
+      "description": "A piano montuno in A minor, Am–G–F–E7: octaves and thirds in the clave rhythm, each chord pushed in on the last 8th. Kawai Grand through a low-pass, Edge, chorus and echo",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 4,
+        "key": 9,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 9,
+            "mode": "minor",
+            "bars": 4,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "violet",
+            "kind": "pitched",
+            "family": "keys",
+            "category": "keys",
+            "marks": [
+              {
+                "x": 0.00026041666666666666,
+                "w": 0.01953125,
+                "y": 0.7058823529411764,
+                "p": 69
+              },
+              {
+                "x": 0.00026041666666666666,
+                "w": 0.01953125,
+                "y": 0,
+                "p": 81
+              },
+              {
+                "x": 0.031184895833333334,
+                "w": 0.01953125,
+                "y": 0.5294117647058824,
+                "p": 72
+              },
+              {
+                "x": 0.031184895833333334,
+                "w": 0.01953125,
+                "y": 0.2941176470588235,
+                "p": 76
+              },
+              {
+                "x": 0.04641927083333333,
+                "w": 0.01953125,
+                "y": 0.7058823529411764,
+                "p": 69
+              },
+              {
+                "x": 0.04641927083333333,
+                "w": 0.01953125,
+                "y": 0,
+                "p": 81
+              },
+              {
+                "x": 0.07825520833333334,
+                "w": 0.01953125,
+                "y": 0.5294117647058824,
+                "p": 72
+              },
+              {
+                "x": 0.07825520833333334,
+                "w": 0.01953125,
+                "y": 0.2941176470588235,
+                "p": 76
+              },
+              {
+                "x": 0.09375,
+                "w": 0.01953125,
+                "y": 0.7058823529411764,
+                "p": 69
+              },
+              {
+                "x": 0.09375,
+                "w": 0.01953125,
+                "y": 0,
+                "p": 81
+              },
+              {
+                "x": 0.12526041666666668,
+                "w": 0.01953125,
+                "y": 0.5294117647058824,
+                "p": 72
+              },
+              {
+                "x": 0.12526041666666668,
+                "w": 0.01953125,
+                "y": 0.2941176470588235,
+                "p": 76
+              },
+              {
+                "x": 0.1564453125,
+                "w": 0.01953125,
+                "y": 0.7058823529411764,
+                "p": 69
+              },
+              {
+                "x": 0.1564453125,
+                "w": 0.01953125,
+                "y": 0,
+                "p": 81
+              },
+              {
+                "x": 0.17180989583333334,
+                "w": 0.01953125,
+                "y": 0.5294117647058824,
+                "p": 72
+              },
+              {
+                "x": 0.17180989583333334,
+                "w": 0.01953125,
+                "y": 0.2941176470588235,
+                "p": 76
+              },
+              {
+                "x": 0.203125,
+                "w": 0.01953125,
+                "y": 0.7058823529411764,
+                "p": 69
+              },
+              {
+                "x": 0.203125,
+                "w": 0.01953125,
+                "y": 0,
+                "p": 81
+              },
+              {
+                "x": 0.21888020833333333,
+                "w": 0.03125,
+                "y": 0.5882352941176471,
+                "p": 71
+              },
+              {
+                "x": 0.21888020833333333,
+                "w": 0.03125,
+                "y": 0.4117647058823529,
+                "p": 74
+              },
+              {
+                "x": 0.25006510416666666,
+                "w": 0.01953125,
+                "y": 0.8235294117647058,
+                "p": 67
+              },
+              {
+                "x": 0.25006510416666666,
+                "w": 0.01953125,
+                "y": 0.11764705882352944,
+                "p": 79
+              },
+              {
+                "x": 0.28125,
+                "w": 0.01953125,
+                "y": 0.5882352941176471,
+                "p": 71
+              },
+              {
+                "x": 0.28125,
+                "w": 0.01953125,
+                "y": 0.4117647058823529,
+                "p": 74
+              },
+              {
+                "x": 0.296875,
+                "w": 0.01953125,
+                "y": 0.8235294117647058,
+                "p": 67
+              },
+              {
+                "x": 0.296875,
+                "w": 0.01953125,
+                "y": 0.11764705882352944,
+                "p": 79
+              },
+              {
+                "x": 0.3283203125,
+                "w": 0.01953125,
+                "y": 0.5882352941176471,
+                "p": 71
+              },
+              {
+                "x": 0.3283203125,
+                "w": 0.01953125,
+                "y": 0.4117647058823529,
+                "p": 74
+              },
+              {
+                "x": 0.3435546875,
+                "w": 0.01953125,
+                "y": 0.8235294117647058,
+                "p": 67
+              },
+              {
+                "x": 0.3435546875,
+                "w": 0.01953125,
+                "y": 0.11764705882352944,
+                "p": 79
+              },
+              {
+                "x": 0.375,
+                "w": 0.01953125,
+                "y": 0.5882352941176471,
+                "p": 71
+              },
+              {
+                "x": 0.375,
+                "w": 0.01953125,
+                "y": 0.4117647058823529,
+                "p": 74
+              },
+              {
+                "x": 0.4064453125,
+                "w": 0.01953125,
+                "y": 0.8235294117647058,
+                "p": 67
+              },
+              {
+                "x": 0.4064453125,
+                "w": 0.01953125,
+                "y": 0.11764705882352944,
+                "p": 79
+              },
+              {
+                "x": 0.4216796875,
+                "w": 0.01953125,
+                "y": 0.5882352941176471,
+                "p": 71
+              },
+              {
+                "x": 0.4216796875,
+                "w": 0.01953125,
+                "y": 0.4117647058823529,
+                "p": 74
+              },
+              {
+                "x": 0.45338541666666665,
+                "w": 0.01953125,
+                "y": 0.8235294117647058,
+                "p": 67
+              },
+              {
+                "x": 0.45338541666666665,
+                "w": 0.01953125,
+                "y": 0.11764705882352944,
+                "p": 79
+              },
+              {
+                "x": 0.46875,
+                "w": 0.03125,
+                "y": 0.7058823529411764,
+                "p": 69
+              },
+              {
+                "x": 0.46875,
+                "w": 0.03125,
+                "y": 0.5294117647058824,
+                "p": 72
+              },
+              {
+                "x": 0.5000651041666667,
+                "w": 0.01953125,
+                "y": 0.9411764705882353,
+                "p": 65
+              },
+              {
+                "x": 0.5000651041666667,
+                "w": 0.01953125,
+                "y": 0.23529411764705888,
+                "p": 77
+              },
+              {
+                "x": 0.5310546875,
+                "w": 0.01953125,
+                "y": 0.7058823529411764,
+                "p": 69
+              },
+              {
+                "x": 0.5310546875,
+                "w": 0.01953125,
+                "y": 0.5294117647058824,
+                "p": 72
+              },
+              {
+                "x": 0.5472005208333334,
+                "w": 0.01953125,
+                "y": 0.9411764705882353,
+                "p": 65
+              },
+              {
+                "x": 0.5472005208333334,
+                "w": 0.01953125,
+                "y": 0.23529411764705888,
+                "p": 77
+              },
+              {
+                "x": 0.578515625,
+                "w": 0.01953125,
+                "y": 0.7058823529411764,
+                "p": 69
+              },
+              {
+                "x": 0.578515625,
+                "w": 0.01953125,
+                "y": 0.5294117647058824,
+                "p": 72
+              },
+              {
+                "x": 0.59375,
+                "w": 0.01953125,
+                "y": 0.9411764705882353,
+                "p": 65
+              },
+              {
+                "x": 0.59375,
+                "w": 0.01953125,
+                "y": 0.23529411764705888,
+                "p": 77
+              },
+              {
+                "x": 0.625,
+                "w": 0.01953125,
+                "y": 0.7058823529411764,
+                "p": 69
+              },
+              {
+                "x": 0.625,
+                "w": 0.01953125,
+                "y": 0.5294117647058824,
+                "p": 72
+              },
+              {
+                "x": 0.6565104166666667,
+                "w": 0.01953125,
+                "y": 0.9411764705882353,
+                "p": 65
+              },
+              {
+                "x": 0.6565104166666667,
+                "w": 0.01953125,
+                "y": 0.23529411764705888,
+                "p": 77
+              },
+              {
+                "x": 0.6719401041666667,
+                "w": 0.01953125,
+                "y": 0.7058823529411764,
+                "p": 69
+              },
+              {
+                "x": 0.6719401041666667,
+                "w": 0.01953125,
+                "y": 0.5294117647058824,
+                "p": 72
+              },
+              {
+                "x": 0.703125,
+                "w": 0.01953125,
+                "y": 0.9411764705882353,
+                "p": 65
+              },
+              {
+                "x": 0.703125,
+                "w": 0.01953125,
+                "y": 0.23529411764705888,
+                "p": 77
+              },
+              {
+                "x": 0.71875,
+                "w": 0.03125,
+                "y": 0.7647058823529411,
+                "p": 68
+              },
+              {
+                "x": 0.71875,
+                "w": 0.03125,
+                "y": 0.5882352941176471,
+                "p": 71
+              },
+              {
+                "x": 0.71875,
+                "w": 0.03125,
+                "y": 0.4117647058823529,
+                "p": 74
+              },
+              {
+                "x": 0.7504557291666667,
+                "w": 0.01953125,
+                "y": 1,
+                "p": 64
+              },
+              {
+                "x": 0.7504557291666667,
+                "w": 0.01953125,
+                "y": 0.2941176470588235,
+                "p": 76
+              },
+              {
+                "x": 0.7817708333333333,
+                "w": 0.01953125,
+                "y": 0.7647058823529411,
+                "p": 68
+              },
+              {
+                "x": 0.7817708333333333,
+                "w": 0.01953125,
+                "y": 0.5882352941176471,
+                "p": 71
+              },
+              {
+                "x": 0.7817708333333333,
+                "w": 0.01953125,
+                "y": 0.4117647058823529,
+                "p": 74
+              },
+              {
+                "x": 0.7967447916666667,
+                "w": 0.01953125,
+                "y": 1,
+                "p": 64
+              },
+              {
+                "x": 0.7967447916666667,
+                "w": 0.01953125,
+                "y": 0.2941176470588235,
+                "p": 76
+              },
+              {
+                "x": 0.8281901041666667,
+                "w": 0.01953125,
+                "y": 0.7647058823529411,
+                "p": 68
+              },
+              {
+                "x": 0.8281901041666667,
+                "w": 0.01953125,
+                "y": 0.5882352941176471,
+                "p": 71
+              },
+              {
+                "x": 0.8281901041666667,
+                "w": 0.01953125,
+                "y": 0.4117647058823529,
+                "p": 74
+              },
+              {
+                "x": 0.843359375,
+                "w": 0.01953125,
+                "y": 1,
+                "p": 64
+              },
+              {
+                "x": 0.843359375,
+                "w": 0.01953125,
+                "y": 0.2941176470588235,
+                "p": 76
+              },
+              {
+                "x": 0.875,
+                "w": 0.01953125,
+                "y": 0.7647058823529411,
+                "p": 68
+              },
+              {
+                "x": 0.875,
+                "w": 0.01953125,
+                "y": 0.5882352941176471,
+                "p": 71
+              },
+              {
+                "x": 0.875,
+                "w": 0.01953125,
+                "y": 0.4117647058823529,
+                "p": 74
+              },
+              {
+                "x": 0.9061848958333333,
+                "w": 0.01953125,
+                "y": 1,
+                "p": 64
+              },
+              {
+                "x": 0.9061848958333333,
+                "w": 0.01953125,
+                "y": 0.2941176470588235,
+                "p": 76
+              },
+              {
+                "x": 0.9220052083333333,
+                "w": 0.01953125,
+                "y": 0.7647058823529411,
+                "p": 68
+              },
+              {
+                "x": 0.9220052083333333,
+                "w": 0.01953125,
+                "y": 0.5882352941176471,
+                "p": 71
+              },
+              {
+                "x": 0.9220052083333333,
+                "w": 0.01953125,
+                "y": 0.4117647058823529,
+                "p": 74
+              },
+              {
+                "x": 0.9529947916666667,
+                "w": 0.01953125,
+                "y": 1,
+                "p": 64
+              },
+              {
+                "x": 0.9529947916666667,
+                "w": 0.01953125,
+                "y": 0.2941176470588235,
+                "p": 76
+              },
+              {
+                "x": 0.9684895833333333,
+                "w": 0.03125,
+                "y": 0.5294117647058824,
+                "p": 72
+              },
+              {
+                "x": 0.9684895833333333,
+                "w": 0.03125,
+                "y": 0.2941176470588235,
+                "p": 76
+              }
+            ],
+            "count": 85
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_mozambique",
+      "name": "Mozambique",
+      "folder": "p_remote_afro-latin-patterns",
+      "version": "1.0.0",
+      "file": "samples/mozambique-1_0_0.json",
+      "bytes": 613,
+      "bpm": 128,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 1,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 9,
+      "requires": [
+        "virtperc"
+      ],
+      "description": "Nine strokes a bar on Block Hi, accented on 1, the e-of-2 and 4, on Virt Percussion",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 1,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 1,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 76
+              },
+              {
+                "x": 0.125,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 76
+              },
+              {
+                "x": 0.25104166666666666,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 76
+              },
+              {
+                "x": 0.3104166666666667,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 76
+              },
+              {
+                "x": 0.43723958333333335,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 76
+              },
+              {
+                "x": 0.5638020833333334,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 76
+              },
+              {
+                "x": 0.6875,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 76
+              },
+              {
+                "x": 0.7497395833333333,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 76
+              },
+              {
+                "x": 0.8739583333333333,
+                "w": 0.0625,
+                "y": 0.5,
+                "p": 76
+              }
+            ],
+            "count": 9
+          }
+        ]
+      }
+    },
+    {
       "id": "song_remote_one-drop",
       "name": "One Drop",
       "folder": "p_builtin_fullloops",
@@ -5643,11 +7977,11 @@
     },
     {
       "id": "song_remote_soca",
-      "name": "Soca",
+      "name": "Soca 1",
       "folder": "p_builtin_fullloops",
-      "version": "1.0.0",
-      "file": "samples/soca-1_0_0.json",
-      "bytes": 635,
+      "version": "1.0.1",
+      "file": "samples/soca-1_0_1.json",
+      "bytes": 637,
       "bpm": 100,
       "key": 5,
       "scaleId": "major",
@@ -5788,6 +8122,292 @@
       }
     },
     {
+      "id": "song_remote_soca-2",
+      "name": "Soca 2",
+      "folder": "p_builtin_fullloops",
+      "version": "1.0.0",
+      "file": "samples/soca-2-1_0_0.json",
+      "bytes": 1334,
+      "bpm": 128,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 1,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 26,
+      "requires": [
+        "bigrusty"
+      ],
+      "description": "Four on the floor at 128 under 3+3+2 cross-sticks, snare on the and-of-2 and the and-of-4, off-beat hats and 16th ticks, on Big Rusty",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 1,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 1,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.0625,
+                "y": 0.30000000000000004,
+                "p": 36
+              },
+              {
+                "x": 0,
+                "w": 0.0625,
+                "y": 0,
+                "p": 42
+              },
+              {
+                "x": 0.0625,
+                "w": 0.0625,
+                "y": 0,
+                "p": 42
+              },
+              {
+                "x": 0.125,
+                "w": 0.0625,
+                "y": 1,
+                "p": 22
+              },
+              {
+                "x": 0.1875,
+                "w": 0.0625,
+                "y": 0.25,
+                "p": 37
+              },
+              {
+                "x": 0.1875,
+                "w": 0.0625,
+                "y": 0,
+                "p": 42
+              },
+              {
+                "x": 0.25,
+                "w": 0.0625,
+                "y": 0.30000000000000004,
+                "p": 36
+              },
+              {
+                "x": 0.25052083333333336,
+                "w": 0.0625,
+                "y": 0,
+                "p": 42
+              },
+              {
+                "x": 0.3106770833333333,
+                "w": 0.0625,
+                "y": 0,
+                "p": 42
+              },
+              {
+                "x": 0.375,
+                "w": 0.0625,
+                "y": 1,
+                "p": 22
+              },
+              {
+                "x": 0.375,
+                "w": 0.0625,
+                "y": 0.25,
+                "p": 37
+              },
+              {
+                "x": 0.375,
+                "w": 0.0625,
+                "y": 0.19999999999999996,
+                "p": 38
+              },
+              {
+                "x": 0.43645833333333334,
+                "w": 0.0625,
+                "y": 0,
+                "p": 42
+              },
+              {
+                "x": 0.49973958333333335,
+                "w": 0.0625,
+                "y": 0,
+                "p": 42
+              },
+              {
+                "x": 0.5,
+                "w": 0.0625,
+                "y": 0.30000000000000004,
+                "p": 36
+              },
+              {
+                "x": 0.5625,
+                "w": 0.0625,
+                "y": 0,
+                "p": 42
+              },
+              {
+                "x": 0.625,
+                "w": 0.0625,
+                "y": 1,
+                "p": 22
+              },
+              {
+                "x": 0.6875,
+                "w": 0.0625,
+                "y": 0.25,
+                "p": 37
+              },
+              {
+                "x": 0.6877604166666667,
+                "w": 0.0625,
+                "y": 0,
+                "p": 42
+              },
+              {
+                "x": 0.75,
+                "w": 0.0625,
+                "y": 0.30000000000000004,
+                "p": 36
+              },
+              {
+                "x": 0.75,
+                "w": 0.0625,
+                "y": 0,
+                "p": 42
+              },
+              {
+                "x": 0.8111979166666666,
+                "w": 0.0625,
+                "y": 0,
+                "p": 42
+              },
+              {
+                "x": 0.875,
+                "w": 0.0625,
+                "y": 1,
+                "p": 22
+              },
+              {
+                "x": 0.875,
+                "w": 0.0625,
+                "y": 0.25,
+                "p": 37
+              },
+              {
+                "x": 0.875,
+                "w": 0.0625,
+                "y": 0.19999999999999996,
+                "p": 38
+              },
+              {
+                "x": 0.93828125,
+                "w": 0.06171875,
+                "y": 0,
+                "p": 42
+              }
+            ],
+            "count": 26
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_surdo",
+      "name": "Surdo",
+      "folder": "p_remote_afro-latin-patterns",
+      "version": "1.0.0",
+      "file": "samples/surdo-1_0_0.json",
+      "bytes": 587,
+      "bpm": 128,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 1,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 5,
+      "requires": [
+        "bigrusty"
+      ],
+      "description": "The big samba drum on Big Rusty's toms: open floor tom on 2 and 4, muffled low tom on 1, 3 and the last 16th",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 1,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 1,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.0625,
+                "y": 0.33333333333333337,
+                "p": 45
+              },
+              {
+                "x": 0.25,
+                "w": 0.125,
+                "y": 0.6666666666666667,
+                "p": 41
+              },
+              {
+                "x": 0.5,
+                "w": 0.0625,
+                "y": 0.33333333333333337,
+                "p": 45
+              },
+              {
+                "x": 0.75,
+                "w": 0.125,
+                "y": 0.6666666666666667,
+                "p": 41
+              },
+              {
+                "x": 0.9375,
+                "w": 0.0625,
+                "y": 0.33333333333333337,
+                "p": 45
+              }
+            ],
+            "count": 5
+          }
+        ]
+      }
+    },
+    {
       "id": "song_remote_surf-rock-1",
       "name": "Surf Rock 1",
       "folder": "p_builtin_fullloops",
@@ -5911,6 +8531,182 @@
               }
             ],
             "count": 13
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_tamborzao",
+      "name": "Tamborzão",
+      "folder": "p_builtin_fullloops",
+      "version": "1.0.0",
+      "file": "samples/tamborzao-1_0_0.json",
+      "bytes": 1203,
+      "bpm": 128,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 2,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 21,
+      "requires": [
+        "bigrusty"
+      ],
+      "description": "The baile funk beat on Big Rusty: kick on 1, the a-of-1 and the and-of-3; floor tom on the and-of-2 and 4; snare and rim between. Kick and floor tom spell the 3-2 clave",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 2,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 2,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.03125,
+                "y": 0.7083333333333333,
+                "p": 36
+              },
+              {
+                "x": 0.09375,
+                "w": 0.03125,
+                "y": 0.7083333333333333,
+                "p": 36
+              },
+              {
+                "x": 0.125,
+                "w": 0.03125,
+                "y": 0.5416666666666667,
+                "p": 38
+              },
+              {
+                "x": 0.12552083333333333,
+                "w": 0.03125,
+                "y": 0.375,
+                "p": 40
+              },
+              {
+                "x": 0.1875,
+                "w": 0.0625,
+                "y": 0.29166666666666663,
+                "p": 41
+              },
+              {
+                "x": 0.3125,
+                "w": 0.03125,
+                "y": 0.7083333333333333,
+                "p": 36
+              },
+              {
+                "x": 0.34375,
+                "w": 0.03125,
+                "y": 0.5416666666666667,
+                "p": 38
+              },
+              {
+                "x": 0.34427083333333336,
+                "w": 0.03125,
+                "y": 0.375,
+                "p": 40
+              },
+              {
+                "x": 0.375,
+                "w": 0.0625,
+                "y": 0.29166666666666663,
+                "p": 41
+              },
+              {
+                "x": 0.4375,
+                "w": 0.03125,
+                "y": 0.5416666666666667,
+                "p": 38
+              },
+              {
+                "x": 0.43802083333333336,
+                "w": 0.03125,
+                "y": 0.375,
+                "p": 40
+              },
+              {
+                "x": 0.5,
+                "w": 0.03125,
+                "y": 0.7083333333333333,
+                "p": 36
+              },
+              {
+                "x": 0.59375,
+                "w": 0.03125,
+                "y": 0.7083333333333333,
+                "p": 36
+              },
+              {
+                "x": 0.625,
+                "w": 0.03125,
+                "y": 0.5416666666666667,
+                "p": 38
+              },
+              {
+                "x": 0.6255208333333333,
+                "w": 0.03125,
+                "y": 0.375,
+                "p": 40
+              },
+              {
+                "x": 0.6875,
+                "w": 0.0625,
+                "y": 0.29166666666666663,
+                "p": 41
+              },
+              {
+                "x": 0.8125,
+                "w": 0.03125,
+                "y": 0.7083333333333333,
+                "p": 36
+              },
+              {
+                "x": 0.84375,
+                "w": 0.03125,
+                "y": 0.5416666666666667,
+                "p": 38
+              },
+              {
+                "x": 0.8442708333333333,
+                "w": 0.03125,
+                "y": 0.375,
+                "p": 40
+              },
+              {
+                "x": 0.875,
+                "w": 0.0625,
+                "y": 0.29166666666666663,
+                "p": 41
+              },
+              {
+                "x": 0.9375,
+                "w": 0.03125,
+                "y": 0.7083333333333333,
+                "p": 36
+              }
+            ],
+            "count": 21
           }
         ]
       }
@@ -6931,6 +9727,2270 @@
               }
             ],
             "count": 64
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_trap-hop-1",
+      "name": "Trap Hop 1",
+      "folder": "p_builtin_fullloops",
+      "version": "1.0.0",
+      "file": "samples/trap-hop-1-1_0_0.json",
+      "bytes": 1708,
+      "bpm": 140,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 4,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 59,
+      "requires": [],
+      "description": "Half time at 140 on the 808: snare and clap on 3, the kick moving with the bass, hats in 8ths broken by 16th, 32nd and triplet rolls",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 4,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 4,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.015625,
+                "y": 0.9166666666666666,
+                "p": 36
+              },
+              {
+                "x": 0,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.03125,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.0625,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.09375,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.109375,
+                "w": 0.015625,
+                "y": 0.9166666666666666,
+                "p": 36
+              },
+              {
+                "x": 0.125,
+                "w": 0.015625,
+                "y": 0.75,
+                "p": 38
+              },
+              {
+                "x": 0.125,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.12552083333333333,
+                "w": 0.015625,
+                "y": 0.6666666666666667,
+                "p": 39
+              },
+              {
+                "x": 0.15625,
+                "w": 0.015625,
+                "y": 0.9166666666666666,
+                "p": 36
+              },
+              {
+                "x": 0.15625,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.1875,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.21875,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.25,
+                "w": 0.015625,
+                "y": 0.9166666666666666,
+                "p": 36
+              },
+              {
+                "x": 0.25,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.28125,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.3125,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.34375,
+                "w": 0.015625,
+                "y": 0.9166666666666666,
+                "p": 36
+              },
+              {
+                "x": 0.34375,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.34375,
+                "w": 0.03125,
+                "y": 0.08333333333333337,
+                "p": 46
+              },
+              {
+                "x": 0.359375,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.375,
+                "w": 0.015625,
+                "y": 0.75,
+                "p": 38
+              },
+              {
+                "x": 0.375,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.37552083333333336,
+                "w": 0.015625,
+                "y": 0.6666666666666667,
+                "p": 39
+              },
+              {
+                "x": 0.40625,
+                "w": 0.015625,
+                "y": 0.9166666666666666,
+                "p": 36
+              },
+              {
+                "x": 0.40625,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.4375,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.46875,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.5,
+                "w": 0.015625,
+                "y": 0.9166666666666666,
+                "p": 36
+              },
+              {
+                "x": 0.5,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.53125,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.5625,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.59375,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.609375,
+                "w": 0.015625,
+                "y": 0.9166666666666666,
+                "p": 36
+              },
+              {
+                "x": 0.625,
+                "w": 0.015625,
+                "y": 0.75,
+                "p": 38
+              },
+              {
+                "x": 0.625,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.6255208333333333,
+                "w": 0.015625,
+                "y": 0.6666666666666667,
+                "p": 39
+              },
+              {
+                "x": 0.65625,
+                "w": 0.015625,
+                "y": 0.9166666666666666,
+                "p": 36
+              },
+              {
+                "x": 0.65625,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.6875,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.71875,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.75,
+                "w": 0.015625,
+                "y": 0.9166666666666666,
+                "p": 36
+              },
+              {
+                "x": 0.75,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.78125,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.8125,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.84375,
+                "w": 0.015625,
+                "y": 0.9166666666666666,
+                "p": 36
+              },
+              {
+                "x": 0.84375,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.875,
+                "w": 0.015625,
+                "y": 0.75,
+                "p": 38
+              },
+              {
+                "x": 0.875,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.8755208333333333,
+                "w": 0.015625,
+                "y": 0.6666666666666667,
+                "p": 39
+              },
+              {
+                "x": 0.90625,
+                "w": 0.015625,
+                "y": 0.9166666666666666,
+                "p": 36
+              },
+              {
+                "x": 0.90625,
+                "w": 0.015625,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.9375,
+                "w": 0.010416666666666666,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.9479166666666666,
+                "w": 0.010416666666666666,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.9583333333333334,
+                "w": 0.010416666666666666,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.96875,
+                "w": 0.010416666666666666,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.9791666666666666,
+                "w": 0.010416666666666666,
+                "y": 0.41666666666666663,
+                "p": 42
+              },
+              {
+                "x": 0.984375,
+                "w": 0.015625,
+                "y": 0.75,
+                "p": 38
+              },
+              {
+                "x": 0.9895833333333334,
+                "w": 0.010416666666666666,
+                "y": 0.41666666666666663,
+                "p": 42
+              }
+            ],
+            "count": 59
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_trap-hop-2",
+      "name": "Trap Hop 2",
+      "folder": "p_builtin_fullloops",
+      "version": "1.0.0",
+      "file": "samples/trap-hop-2-1_0_0.json",
+      "bytes": 2130,
+      "bpm": 140,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 4,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 85,
+      "requires": [],
+      "description": "Trap Hop 1 with busier rolls, plus clave and cowbell in 3+3+2",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 4,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 4,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.03125,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.046875,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.0625,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.09375,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.09375,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.109375,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.125,
+                "w": 0.015625,
+                "y": 0.9487179487179487,
+                "p": 38
+              },
+              {
+                "x": 0.125,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.12552083333333333,
+                "w": 0.015625,
+                "y": 0.9230769230769231,
+                "p": 39
+              },
+              {
+                "x": 0.15625,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.15625,
+                "w": 0.0078125,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.1640625,
+                "w": 0.0078125,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.171875,
+                "w": 0.0078125,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.171875,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.1796875,
+                "w": 0.0078125,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.1875,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.21875,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.25,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.25,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.28125,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.296875,
+                "w": 0.015625,
+                "y": 0.9743589743589743,
+                "p": 37
+              },
+              {
+                "x": 0.296875,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.3125,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.34375,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.34375,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.34375,
+                "w": 0.03125,
+                "y": 0.7435897435897436,
+                "p": 46
+              },
+              {
+                "x": 0.34375,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.359375,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.375,
+                "w": 0.015625,
+                "y": 0.9487179487179487,
+                "p": 38
+              },
+              {
+                "x": 0.375,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.37552083333333336,
+                "w": 0.015625,
+                "y": 0.9230769230769231,
+                "p": 39
+              },
+              {
+                "x": 0.40625,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.40625,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.4375,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.4375,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.453125,
+                "w": 0.015625,
+                "y": 0.9743589743589743,
+                "p": 37
+              },
+              {
+                "x": 0.46875,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.46875,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.5,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.5,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.53125,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.546875,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.5625,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.5625,
+                "w": 0.015625,
+                "y": 0.4871794871794872,
+                "p": 56
+              },
+              {
+                "x": 0.59375,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.59375,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.609375,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.609375,
+                "w": 0.015625,
+                "y": 0.4871794871794872,
+                "p": 56
+              },
+              {
+                "x": 0.625,
+                "w": 0.015625,
+                "y": 0.9487179487179487,
+                "p": 38
+              },
+              {
+                "x": 0.625,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.6255208333333333,
+                "w": 0.015625,
+                "y": 0.9230769230769231,
+                "p": 39
+              },
+              {
+                "x": 0.65625,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.65625,
+                "w": 0.0078125,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.6640625,
+                "w": 0.0078125,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.671875,
+                "w": 0.0078125,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.671875,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.6796875,
+                "w": 0.0078125,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.6875,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.71875,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.75,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.75,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.78125,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.796875,
+                "w": 0.015625,
+                "y": 0.9743589743589743,
+                "p": 37
+              },
+              {
+                "x": 0.796875,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.8125,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.84375,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.84375,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.84375,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.875,
+                "w": 0.015625,
+                "y": 0.9487179487179487,
+                "p": 38
+              },
+              {
+                "x": 0.875,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.8755208333333333,
+                "w": 0.015625,
+                "y": 0.9230769230769231,
+                "p": 39
+              },
+              {
+                "x": 0.90625,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.90625,
+                "w": 0.015625,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.9375,
+                "w": 0.010416666666666666,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.9375,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.9479166666666666,
+                "w": 0.010416666666666666,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.953125,
+                "w": 0.015625,
+                "y": 0.9743589743589743,
+                "p": 37
+              },
+              {
+                "x": 0.9583333333333334,
+                "w": 0.010416666666666666,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.96875,
+                "w": 0.010416666666666666,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.96875,
+                "w": 0.015625,
+                "y": 0,
+                "p": 75
+              },
+              {
+                "x": 0.9791666666666666,
+                "w": 0.010416666666666666,
+                "y": 0.8461538461538461,
+                "p": 42
+              },
+              {
+                "x": 0.984375,
+                "w": 0.015625,
+                "y": 0.9487179487179487,
+                "p": 38
+              },
+              {
+                "x": 0.9895833333333334,
+                "w": 0.010416666666666666,
+                "y": 0.8461538461538461,
+                "p": 42
+              }
+            ],
+            "count": 85
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_tumbao-bass-i-vii-vi-v7",
+      "name": "Tumbao Bass i-VII-VI-V7",
+      "folder": "p_remote_bass-lines",
+      "version": "1.0.0",
+      "file": "samples/tumbao-bass-i-vii-vi-v7-1_0_0.json",
+      "bytes": 938,
+      "bpm": 128,
+      "key": 9,
+      "scaleId": "naturalMinor",
+      "bars": 4,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "teal"
+      ],
+      "noteCount": 16,
+      "requires": [
+        "fingeryr"
+      ],
+      "description": "The Cuban bass tumbao in A minor, Am–G–F–E7, on Finger Bass YR: nothing on the one, root on the and-of-1, fifth on the and-of-2, and the next chord's root a beat early",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 4,
+        "key": 9,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 9,
+            "mode": "minor",
+            "bars": 4,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "teal",
+            "kind": "pitched",
+            "family": "bass",
+            "category": "bass",
+            "marks": [
+              {
+                "x": 0.03125,
+                "w": 0.03125,
+                "y": 0.5833333333333333,
+                "p": 33
+              },
+              {
+                "x": 0.09375,
+                "w": 0.046875,
+                "y": 0,
+                "p": 40
+              },
+              {
+                "x": 0.15625,
+                "w": 0.029947916666666668,
+                "y": 0.5833333333333333,
+                "p": 33
+              },
+              {
+                "x": 0.1875,
+                "w": 0.061197916666666664,
+                "y": 0.75,
+                "p": 31
+              },
+              {
+                "x": 0.28125,
+                "w": 0.03125,
+                "y": 0.75,
+                "p": 31
+              },
+              {
+                "x": 0.34375,
+                "w": 0.046875,
+                "y": 0.16666666666666663,
+                "p": 38
+              },
+              {
+                "x": 0.40625,
+                "w": 0.029947916666666668,
+                "y": 0.75,
+                "p": 31
+              },
+              {
+                "x": 0.4375,
+                "w": 0.061197916666666664,
+                "y": 0.9166666666666666,
+                "p": 29
+              },
+              {
+                "x": 0.53125,
+                "w": 0.03125,
+                "y": 0.9166666666666666,
+                "p": 29
+              },
+              {
+                "x": 0.59375,
+                "w": 0.046875,
+                "y": 0.33333333333333337,
+                "p": 36
+              },
+              {
+                "x": 0.65625,
+                "w": 0.029947916666666668,
+                "y": 0.9166666666666666,
+                "p": 29
+              },
+              {
+                "x": 0.6875,
+                "w": 0.061197916666666664,
+                "y": 1,
+                "p": 28
+              },
+              {
+                "x": 0.78125,
+                "w": 0.03125,
+                "y": 1,
+                "p": 28
+              },
+              {
+                "x": 0.84375,
+                "w": 0.046875,
+                "y": 0.41666666666666663,
+                "p": 35
+              },
+              {
+                "x": 0.90625,
+                "w": 0.029947916666666668,
+                "y": 1,
+                "p": 28
+              },
+              {
+                "x": 0.9375,
+                "w": 0.061197916666666664,
+                "y": 0.5833333333333333,
+                "p": 33
+              }
+            ],
+            "count": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_uk-drill-1",
+      "name": "UK Drill 1",
+      "folder": "p_builtin_fullloops",
+      "version": "1.0.0",
+      "file": "samples/uk-drill-1-1_0_0.json",
+      "bytes": 2236,
+      "bpm": 142,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 4,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 87,
+      "requires": [],
+      "description": "The two-bar lurch on the 808: snare on 3, then on 4; hats on the tresillo with skips; rim and maracas against them; a syncopated kick that changes over four bars",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 4,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 4,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.03125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.046875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.047265625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.078125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.09375,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.109375,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.109375,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.125,
+                "w": 0.015625,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.125,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.125390625,
+                "w": 0.015625,
+                "y": 0.9117647058823529,
+                "p": 39
+              },
+              {
+                "x": 0.15625,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.15625,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.171875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.172265625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.203125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.21875,
+                "w": 0.015625,
+                "y": 0.9705882352941176,
+                "p": 37
+              },
+              {
+                "x": 0.21875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.25,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.25,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.28125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.296875,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.296875,
+                "w": 0.015625,
+                "y": 0.9705882352941176,
+                "p": 37
+              },
+              {
+                "x": 0.296875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.328125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.34375,
+                "w": 0.015625,
+                "y": 0.9705882352941176,
+                "p": 37
+              },
+              {
+                "x": 0.34375,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.34375,
+                "w": 0.03125,
+                "y": 0.7058823529411764,
+                "p": 46
+              },
+              {
+                "x": 0.344140625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.375,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.40625,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.40625,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.421875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.4375,
+                "w": 0.015625,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.4375,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.437890625,
+                "w": 0.015625,
+                "y": 0.9117647058823529,
+                "p": 39
+              },
+              {
+                "x": 0.4479166666666667,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.453125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.4583333333333333,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.46875,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.469140625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.4791666666666667,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.4895833333333333,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.5,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.5,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.53125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.546875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.547265625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.5625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.578125,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.578125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.59375,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.609375,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.625,
+                "w": 0.015625,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.625390625,
+                "w": 0.015625,
+                "y": 0.9117647058823529,
+                "p": 39
+              },
+              {
+                "x": 0.65625,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.65625,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.671875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.672265625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.703125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.71875,
+                "w": 0.015625,
+                "y": 0.9705882352941176,
+                "p": 37
+              },
+              {
+                "x": 0.71875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.75,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.75,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.78125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.796875,
+                "w": 0.015625,
+                "y": 0.9705882352941176,
+                "p": 37
+              },
+              {
+                "x": 0.796875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.828125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.84375,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.84375,
+                "w": 0.015625,
+                "y": 0.9705882352941176,
+                "p": 37
+              },
+              {
+                "x": 0.84375,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.844140625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.90625,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.921875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.9375,
+                "w": 0.015625,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.937890625,
+                "w": 0.015625,
+                "y": 0.9117647058823529,
+                "p": 39
+              },
+              {
+                "x": 0.953125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.96875,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.96875,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.969140625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.9765625,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.984375,
+                "w": 0.015625,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.984375,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.9921875,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              }
+            ],
+            "count": 87
+          }
+        ]
+      }
+    },
+    {
+      "id": "song_remote_uk-drill-2",
+      "name": "UK Drill 2",
+      "folder": "p_builtin_fullloops",
+      "version": "1.0.0",
+      "file": "samples/uk-drill-2-1_0_0.json",
+      "bytes": 2217,
+      "bpm": 142,
+      "key": 5,
+      "scaleId": "major",
+      "bars": 4,
+      "sections": 1,
+      "tracks": 1,
+      "shades": [
+        "silver"
+      ],
+      "noteCount": 93,
+      "requires": [],
+      "description": "UK Drill 1 with busier hats",
+      "shapeVersion": 2,
+      "shape": {
+        "v": 2,
+        "sections": 1,
+        "bars": 4,
+        "key": 5,
+        "spans": [
+          {
+            "from": 0,
+            "to": 1,
+            "key": 5,
+            "mode": "major",
+            "bars": 4,
+            "beats": 4
+          }
+        ],
+        "tracks": [
+          {
+            "shade": "silver",
+            "kind": "drum",
+            "family": "drums",
+            "category": "drums",
+            "marks": [
+              {
+                "x": 0,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.03125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.046875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.047265625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.078125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.09375,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.109375,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.109375,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.125,
+                "w": 0.015625,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.125,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.125390625,
+                "w": 0.015625,
+                "y": 0.9117647058823529,
+                "p": 39
+              },
+              {
+                "x": 0.15625,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.15625,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.15625,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.16666666666666666,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.171875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.172265625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.17708333333333334,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.203125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.21875,
+                "w": 0.015625,
+                "y": 0.9705882352941176,
+                "p": 37
+              },
+              {
+                "x": 0.21875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.25,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.25,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.28125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.296875,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.296875,
+                "w": 0.015625,
+                "y": 0.9705882352941176,
+                "p": 37
+              },
+              {
+                "x": 0.296875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.328125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.34375,
+                "w": 0.015625,
+                "y": 0.9705882352941176,
+                "p": 37
+              },
+              {
+                "x": 0.34375,
+                "w": 0.03125,
+                "y": 0.7058823529411764,
+                "p": 46
+              },
+              {
+                "x": 0.344140625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.375,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.40625,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.40625,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.421875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.4375,
+                "w": 0.015625,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.4375,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.437890625,
+                "w": 0.015625,
+                "y": 0.9117647058823529,
+                "p": 39
+              },
+              {
+                "x": 0.4479166666666667,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.453125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.4583333333333333,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.46875,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.469140625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.4791666666666667,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.4895833333333333,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.5,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.5,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.53125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.546875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.547265625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.5625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.578125,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.578125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.59375,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.609375,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.625,
+                "w": 0.015625,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.625390625,
+                "w": 0.015625,
+                "y": 0.9117647058823529,
+                "p": 39
+              },
+              {
+                "x": 0.65625,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.65625,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.6666666666666666,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.671875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.672265625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.6770833333333334,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.703125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.71875,
+                "w": 0.015625,
+                "y": 0.9705882352941176,
+                "p": 37
+              },
+              {
+                "x": 0.71875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.75,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.75,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.78125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.796875,
+                "w": 0.015625,
+                "y": 0.9705882352941176,
+                "p": 37
+              },
+              {
+                "x": 0.796875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.828125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.84375,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.84375,
+                "w": 0.015625,
+                "y": 0.9705882352941176,
+                "p": 37
+              },
+              {
+                "x": 0.84375,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.844140625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.90625,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.921875,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.9375,
+                "w": 0.015625,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.937890625,
+                "w": 0.015625,
+                "y": 0.9117647058823529,
+                "p": 39
+              },
+              {
+                "x": 0.953125,
+                "w": 0.015625,
+                "y": 0,
+                "p": 70
+              },
+              {
+                "x": 0.96875,
+                "w": 0.015625,
+                "y": 1,
+                "p": 36
+              },
+              {
+                "x": 0.96875,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.969140625,
+                "w": 0.015625,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.9765625,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              },
+              {
+                "x": 0.984375,
+                "w": 0.015625,
+                "y": 0.9411764705882353,
+                "p": 38
+              },
+              {
+                "x": 0.984375,
+                "w": 0.007161458333333333,
+                "y": 0.8235294117647058,
+                "p": 42
+              }
+            ],
+            "count": 93
           }
         ]
       }
