@@ -986,6 +986,18 @@ html, body {
 .fxtitle { font-size: 14px; color: var(--text); font-weight: 500; flex: 0 0 auto; }
 .fxhint { font-size: 11px; color: var(--text3); flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fxhead .switch { flex: 0 0 auto; margin-left: auto; }
+.fxfold:not(.fxopen) { padding: 0 4px 0 12px; }
+.fxfold:not(.fxopen) > :not(.fxhead) { display: none; }
+.fxfold .fxhead { cursor: pointer; min-height: 44px; margin-bottom: 0; -webkit-tap-highlight-color: transparent; }
+.fxfold.fxopen .fxhead { min-height: 0; margin-bottom: 2px; }
+.fxfold:not(.fxopen) .fxhint, .fxfold:not(.fxopen) .fxhead .switch { display: none; }
+.fxfold .fxhead .fxchev { margin-left: auto; }
+.fxfold.fxopen .fxhead .switch + .fxchev { margin-left: 0; }
+.fxdot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple); flex: 0 0 auto; }
+.fxopen .fxdot { display: none; }
+.fxchev { flex: 0 0 auto; width: 36px; height: 36px; border: 0; background: none; padding: 0; display: grid; place-items: center; color: var(--text3); }
+.fxchevicon { width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.15s; }
+.fxopen .fxchevicon { transform: translateY(2px) rotate(-135deg); }
 .fxrow { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .fxname { flex: 0 0 auto; min-width: 62px; font-size: 14px; color: var(--text); font-weight: 500; }
 .fxlabel { flex: 0 0 auto; min-width: 62px; font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text3); }
@@ -4938,6 +4950,7 @@ const PARAMS = [
   { id: 'highpass', label: 'High pass', min: 0, max: 100, def: 0 },
   { id: 'reverb', label: 'Reverb send', min: 0, max: 100, def: 0 },
   { id: 'tremolo', label: 'Tremolo', min: 0, max: 100, def: 0 },
+  { id: 'vibrato', label: 'Vibrato', min: 0, max: 100, def: 0 }, // depth in cents; pitched tracks only
   { id: 'timing', label: 'Timing', min: -100, max: 100, def: 0 },
 ];
 
@@ -10458,7 +10471,7 @@ function collectDuckTriggers(song, section, secondsPerTick, duck) {
       if (!clip) return;
       clip.notes.forEach((note) => {
         if (note.start >= total) return;
-        if (lane === null || lane === undefined || note.pitch === lane) ticks.add(note.start);
+        if (lane === null || lane === undefined || note.pitch === lane) ticks.add(note.start + swingShift(readSwing(track.swing), note.start));
       });
     });
   });
@@ -11555,6 +11568,96 @@ const presetOf = (list, s) => {
   const found = list.find((p) => Object.entries(p.settings).every(([k, v]) => s[k] === v));
   return found ? found.id : null;
 };
+
+// Vibrato, the player's kind: each held note starts to waver in pitch after a moment and short notes stay
+// straight. (A wobble on everything at once is the Chorus at Mix 100%.) Depth is in cents, a hundredth of a
+// semitone; Delay and Rise in milliseconds. Bends says which way: around the note (voice, winds, a vibrato arm),
+// above it and back (a guitarist's finger bending the string) or below it and back (a violinist's rolled finger).
+const VIBRATO_MAX_CENTS = 100;
+const VIBRATO_MAX_DELAY = 1000;
+const VIBRATO_MAX_RISE = 1000;
+const VIBRATO_MIN_HOLD = 0.15; // seconds a note must outlast Delay by, or it stays straight
+const VIBRATO_MAX_PULSE = 3; // dB: how much louder and softer a note gets with each swing at most
+const VIBRATO_BENDS = ['around', 'above', 'below'];
+const VIBRATO_PRESETS = [
+  { id: 'lead', label: 'Lead', settings: { rate: 5.5, depth: 22, delay: 160, rise: 220, bend: 'around' } },
+  { id: 'bend', label: 'Guitar bend', settings: { rate: 5, depth: 40, delay: 180, rise: 250, bend: 'above' } },
+  { id: 'winds', label: 'Winds', settings: { rate: 5, depth: 14, delay: 250, rise: 450, bend: 'around' } },
+  { id: 'brass', label: 'Brass', settings: { rate: 5.5, depth: 18, delay: 400, rise: 400, bend: 'around' } },
+  // A violinist's own vibrato, measured on the VSCO 2 player the Solo Violin pack was sampled from: about 5.3 Hz,
+  // ±16 cents, half width within a quarter of a second. Centred on the note so it stays in tune with the band.
+  { id: 'strings', label: 'Strings', settings: { rate: 5.3, depth: 16, delay: 100, rise: 300, bend: 'around' } },
+  { id: 'wide', label: 'Wide', settings: { rate: 4.5, depth: 45, delay: 250, rise: 400, bend: 'around' } },
+];
+const DEFAULT_VIBRATO = { on: false, ...VIBRATO_PRESETS[0].settings, variation: 0, pulse: 0 };
+// Variation: how much each note's rate and depth differ from the next, as players' do. At 100% a note's rate lands
+// anywhere within 15% of Rate and its depth within 30% of Depth. The presets leave it where it is.
+const VIBRATO_VARY_RATE = 0.15;
+const VIBRATO_VARY_DEPTH = 0.3;
+
+// Two numbers between -1 and 1 for one note, the same every time the song plays or exports, so a repeated
+// section repeats its vibrato. FNV-1a over the track, section and note ids, then MurmurHash3's finishing mix:
+// note ids are numbered in order, and without the mix neighbouring notes came out nearly alike.
+function vibratoDice(key) {
+  const roll = (salt) => {
+    let h = 0x811c9dc5;
+    const text = `${salt}:${key}`;
+    for (let i = 0; i < text.length; i += 1) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    h ^= h >>> 16;
+    h = Math.imul(h, 0x85ebca6b) >>> 0;
+    h ^= h >>> 13;
+    h = Math.imul(h, 0xc2b2ae35) >>> 0;
+    h ^= h >>> 16;
+    return ((h >>> 0) / 0xffffffff) * 2 - 1;
+  };
+  return [roll('rate'), roll('depth')];
+}
+
+function readVibrato(v) {
+  const s = v || {};
+  const d = DEFAULT_VIBRATO;
+  return {
+    on: Boolean(s.on),
+    rate: readRate(s.rate, d.rate),
+    depth: sweepClamp(Math.round(sweepNum(s.depth, d.depth)), 0, VIBRATO_MAX_CENTS),
+    delay: sweepClamp(Math.round(sweepNum(s.delay, d.delay)), 0, VIBRATO_MAX_DELAY),
+    rise: sweepClamp(Math.round(sweepNum(s.rise, d.rise)), 0, VIBRATO_MAX_RISE),
+    bend: VIBRATO_BENDS.includes(s.bend) ? s.bend : d.bend,
+    variation: sweepClamp(Math.round(sweepNum(s.variation, d.variation)), 0, 100),
+    pulse: sweepClamp(Math.round(sweepNum(s.pulse, d.pulse) * 10) / 10, 0, VIBRATO_MAX_PULSE),
+  };
+}
+const vibratoPreset = (settings) => presetOf(VIBRATO_PRESETS, readVibrato(settings));
+const vibratoSuits = (kit) => Boolean(kit && kit.kind === 'pitched');
+
+// Swing: the second step of every pair lands late, as on an MPC. Notes stay where they are written, on the
+// grid; the swing is applied when they play and export. Amount is where that second step falls between one pair's
+// start and the next: 50% is straight, 67% is a triplet shuffle. Swing on says which steps pair up: 1/16 or 1/8.
+const SWING_MIN = 50;
+const SWING_MAX = 75;
+const SWING_GRIDS = ['1/16', '1/8'];
+const DEFAULT_SWING = { on: false, amount: 56, grid: '1/16' };
+function readSwing(v) {
+  const s = v || {};
+  const d = DEFAULT_SWING;
+  return {
+    on: Boolean(s.on),
+    amount: sweepClamp(Math.round(sweepNum(s.amount, d.amount)), SWING_MIN, SWING_MAX),
+    grid: SWING_GRIDS.includes(s.grid) ? s.grid : d.grid,
+  };
+}
+// How many ticks late a note written at `tick` in its clip plays: only notes that start exactly on the second step of
+// a pair move, so triplets and anything placed off the grid play as written.
+function swingShift(sw, tick) {
+  if (!sw || !sw.on || sw.amount <= SWING_MIN) return 0;
+  const step = sw.grid === '1/8' ? PPQ / 2 : PPQ / 4;
+  if (((tick % (2 * step)) + 2 * step) % (2 * step) !== step) return 0;
+  return Math.round(((sw.amount - 50) / 100) * 2 * step);
+}
+
 const flangerPreset = (settings) => presetOf(FLANGER_PRESETS, readFlanger(settings));
 const phaserPreset = (settings) => presetOf(PHASER_PRESETS, readPhaser(settings));
 
@@ -12203,6 +12306,7 @@ function collectSegment(song, sectionId, offset, lengthTicks, fromTick, toTick, 
     if (!clip) continue;
     const kit = kitById(track.kitId, track);
     const slides = Boolean(kit.slideSeconds);
+    const swing = readSwing(track.swing);
     const played = track.arp && track.arp.on ? arpeggiate(clip.notes, track.arp) : clip.notes;
     const sorted = slides ? [...played].sort((a, b) => a.start - b.start) : played;
     const stroke = kitStrum(kit);
@@ -12213,7 +12317,7 @@ function collectSegment(song, sectionId, offset, lengthTicks, fromTick, toTick, 
       let end = note.start + note.duration;
       if (slides) end = slideChainEnd(sorted, i);
       const duration = Math.min(end, lengthTicks) - note.start;
-      const at = offset + note.start;
+      const at = offset + note.start + swingShift(swing, note.start);
       if (at >= fromTick && at < toTick) {
         events.push({ trackId: track.id, note, tick: at, duration, iteration, sectionId, strum: strokes ? strokes.get(note) || null : null });
       }
@@ -14330,7 +14434,8 @@ function trackSheet(store, onChange, onLive) {
       : null,
     duckCard(store, track, onChange, onLive),
     el('div', { class: 'label', text: 'Effects' }),
-    isAudioTrack(track) ? tuneCard(store, track, onChange, onLive) : null,
+    isAudioTrack(track) ? null : swingCard(store, track, onChange, onLive),
+    isAudioTrack(track) ? tuneCard(store, track, onChange, onLive) : vibratoCard(store, track, onChange, onLive),
     filterCard(store, track, onChange, onLive),
     distortionCard(store, track, onChange, onLive),
     chorusCard(store, track, onChange, onLive),
@@ -14652,23 +14757,49 @@ function panLabel(pan) {
   return panText(Number(pan) || 0);
 }
 
+// Effect cards fold: each starts closed as one row with its name and an arrow; the arrow (or the row) opens it.
+// Which cards are open is remembered for the visit, so re-renders keep them open; a card is known by its title and
+// its hint, so the Mix sheet's Duck and Reverb open on their own. A dot on a closed row says the effect is on.
+// Recording and the Master card always stay open.
+const FX_OPEN = new Set();
+const FX_UNFOLDED = new Set(['Recording', 'Master to \u221214 LUFS']);
 function fxCard(title, hint, { on, onToggle }, rows) {
-  return el('div', { class: 'fxcard' }, [
-    el('div', { class: 'fxhead' }, [
-      el('span', { class: 'fxtitle', text: title }),
-      hint ? el('span', { class: 'fxhint', text: hint }) : null,
-      onToggle
-        ? el('button', {
-            class: `switch${on ? ' switch-on' : ''}`,
-            type: 'button',
-            title: on ? `Turn ${title} off` : `Turn ${title} on`,
-            'aria-label': title,
-            onClick: onToggle,
-          }, [el('span', { class: 'switchknob' })])
-        : null,
-    ].filter(Boolean)),
-    ...rows.filter(Boolean),
-  ]);
+  const folds = !FX_UNFOLDED.has(title);
+  const key = `${title}|${hint || ''}`;
+  const card = el('div', { class: `fxcard${folds ? ' fxfold' : ''}${!folds || FX_OPEN.has(key) ? ' fxopen' : ''}` });
+  const flip = () => {
+    const open = !card.classList.contains('fxopen');
+    card.classList.toggle('fxopen', open);
+    if (open) FX_OPEN.add(key); else FX_OPEN.delete(key);
+    chev.setAttribute('aria-expanded', String(open));
+  };
+  const chev = folds ? el('button', {
+    class: 'fxchev',
+    type: 'button',
+    'aria-label': `${title} settings`,
+    'aria-expanded': String(FX_OPEN.has(key)),
+    onClick: (e) => { if (e) e.stopPropagation(); flip(); },
+  }, [el('span', { class: 'fxchevicon' })]) : null;
+  const head = el('div', {
+    class: 'fxhead',
+    onClick: folds ? (e) => { if (e && e.target && e.target.closest && e.target.closest('.switch, .fxchev')) return; flip(); } : undefined,
+  }, [
+    el('span', { class: 'fxtitle', text: title }),
+    folds && on ? el('span', { class: 'fxdot', title: `${title} is on` }) : null,
+    hint ? el('span', { class: 'fxhint', text: hint }) : null,
+    onToggle
+      ? el('button', {
+          class: `switch${on ? ' switch-on' : ''}`,
+          type: 'button',
+          title: on ? `Turn ${title} off` : `Turn ${title} on`,
+          'aria-label': title,
+          onClick: onToggle,
+        }, [el('span', { class: 'switchknob' })])
+      : null,
+    chev,
+  ].filter(Boolean));
+  [head, ...rows.filter(Boolean)].forEach((child) => card.appendChild(child));
+  return card;
 }
 
 function chipRow(label, options, current, onPick) {
@@ -15105,6 +15236,55 @@ function chorusCard(store, track, onChange, onLive) {
   ]);
 }
 
+function swingCard(store, track, onChange, onLive) {
+  const k = fxControls(store, track, 'swing', readSwing, 'Swing', onChange, onLive);
+  const { c } = k;
+  return fxCard('Swing', null, k.toggle, [
+    k.linFader('amount', 'Amount', SWING_MIN, SWING_MAX, (v) => `${v}%`),
+    chipRow('Swing on', SWING_GRIDS.map((g) => ({ id: g, label: g })), c.grid, (id) => k.set('grid', id)),
+  ]);
+}
+
+function vibratoCard(store, track, onChange, onLive) {
+  if (!vibratoSuits(kitById(track.kitId, track))) return null;
+  const k = fxControls(store, track, 'vibrato', readVibrato, 'Vibrato', onChange, onLive);
+  const { c } = k;
+  const ms = (v) => `${v} ms`;
+  const cents = (v) => `${c.bend === 'around' ? '±' : c.bend === 'above' ? '+' : '−'}${v} ct`;
+  // Delay and Rise move in steps of 10 ms: finer than the ear, and a phone-width slider can land on them.
+  const tens = (field, label, max) => el('div', { class: 'fxrow' }, [el('span', { class: 'fxlabel', text: label }), fader({
+    min: 0,
+    max: max / 10,
+    value: Math.round(c[field] / 10),
+    ariaLabel: `Vibrato ${label.toLowerCase()}`,
+    format: (v) => ms(v * 10),
+    parse: (text) => { const n = parseFloat(String(text).replace(/[^0-9.]/g, '')); return Number.isNaN(n) ? null : Math.round((/\d\s*s\b/.test(String(text)) && !/ms/.test(String(text)) ? n * 1000 : n) / 10); },
+    onDrag: (v) => k.set(field, v * 10, true),
+    onCommit: (v) => k.set(field, v * 10),
+  })]);
+  // No explanatory lines on this card: the rate's cycle line is left off (the first two rows of k.rate() are the
+  // Sync chips and the Rate slider) and the values speak for themselves.
+  return fxCard('Vibrato', null, k.toggle, [
+    k.presets(VIBRATO_PRESETS, vibratoPreset(c)),
+    ...k.rate().slice(0, 2),
+    k.linFader('depth', 'Depth', 0, VIBRATO_MAX_CENTS, cents),
+    tens('delay', 'Delay', VIBRATO_MAX_DELAY),
+    tens('rise', 'Rise', VIBRATO_MAX_RISE),
+    chipRow('Bends', [{ id: 'around', label: 'Around' }, { id: 'above', label: 'Above' }, { id: 'below', label: 'Below' }], c.bend, (id) => k.set('bend', id)),
+    k.linFader('variation', 'Variation', 0, 100, (v) => (v ? `${v}%` : 'Off')),
+    el('div', { class: 'fxrow' }, [el('span', { class: 'fxlabel', text: 'Pulse' }), fader({
+      min: 0,
+      max: VIBRATO_MAX_PULSE * 10,
+      value: Math.round(c.pulse * 10),
+      ariaLabel: 'Vibrato pulse',
+      format: (v) => (v ? `±${(v / 10).toFixed(1)} dB` : 'Off'),
+      parse: (text) => { const n = parseFloat(String(text).replace(/[^0-9.]/g, '')); return Number.isNaN(n) ? null : Math.round(n * 10); },
+      onDrag: (v) => k.set('pulse', v / 10, true),
+      onCommit: (v) => k.set('pulse', v / 10),
+    })]),
+  ]);
+}
+
 function flangerCard(store, track, onChange, onLive) {
   const k = fxControls(store, track, 'flanger', readFlanger, 'Flanger', onChange, onLive);
   const { c } = k;
@@ -15383,6 +15563,8 @@ function mixSheet(store, onChange, onLive) {
           || (track.tremolo && track.tremolo.on)
           || (track.echo && track.echo.on)
           || (track.distortion && track.distortion.on)
+          || (track.vibrato && track.vibrato.on)
+          || (track.swing && track.swing.on)
           || (track.chorus && track.chorus.on)
           || (track.flanger && track.flanger.on)
           || (track.phaser && track.phaser.on)
@@ -15542,6 +15724,8 @@ function songsSheet(store, onChange, songs) {
           || (track.tremolo && track.tremolo.on)
           || (track.echo && track.echo.on)
           || (track.distortion && track.distortion.on)
+          || (track.vibrato && track.vibrato.on)
+          || (track.swing && track.swing.on)
           || (track.chorus && track.chorus.on)
           || (track.flanger && track.flanger.on)
           || (track.phaser && track.phaser.on)
@@ -15569,6 +15753,8 @@ function songsSheet(store, onChange, songs) {
           || (track.tremolo && track.tremolo.on)
           || (track.echo && track.echo.on)
           || (track.distortion && track.distortion.on)
+          || (track.vibrato && track.vibrato.on)
+          || (track.swing && track.swing.on)
           || (track.chorus && track.chorus.on)
           || (track.flanger && track.flanger.on)
           || (track.phaser && track.phaser.on)
@@ -16346,11 +16532,104 @@ function createSampler(ctx, kit, zones) {
     return voice.peak;
   }
 
+  // Vibrato for one note. A small oscillator, started Delay into the note so every note's first swing goes the
+  // same way, faded in over Rise, scaled by the track's depth (a signal in cents the engine automates, so the Depth
+  // slider and a Vibrato lane reach notes already sounding), and fed to the sample's detune.
+  let cosine = null;
+  function addVibrato(voice, v, time) {
+    const target = voice.source.detune;
+    if (!target || !v.depth || typeof ctx.createOscillator !== 'function') return;
+    const from = time + v.delay;
+    const osc = ctx.createOscillator();
+    const env = ctx.createGain();
+    const amount = ctx.createGain();
+    const nodes = [osc, env, amount];
+    const sources = [osc];
+    osc.frequency.value = v.hz;
+    env.gain.setValueAtTime(0, time);
+    const full = v.scale ?? 1; // this note's share of the track's depth (Variation); 1 when Variation is off
+    if (v.rise > 0) {
+      env.gain.setValueAtTime(0, from);
+      env.gain.linearRampToValueAtTime(full, from + v.rise);
+    } else {
+      env.gain.setValueAtTime(full, from);
+    }
+    amount.gain.value = 0;
+    v.depth.connect(amount.gain);
+    if ((v.bend === 'above' || v.bend === 'below') && typeof ctx.createConstantSource === 'function') {
+      // One-sided: from the note out to the depth and back. Half a cosine, lifted so it starts on the note.
+      const sign = v.bend === 'above' ? 1 : -1;
+      if (!cosine) cosine = ctx.createPeriodicWave(new Float32Array([0, 1]), new Float32Array([0, 0]));
+      osc.setPeriodicWave(cosine);
+      const half = ctx.createGain();
+      half.gain.value = -0.5 * sign;
+      const lift = ctx.createConstantSource();
+      lift.offset.value = 0.5 * sign;
+      osc.connect(half);
+      half.connect(env);
+      lift.connect(env);
+      lift.start(from);
+      nodes.push(half, lift);
+      sources.push(lift);
+    } else {
+      osc.connect(env);
+    }
+    env.connect(amount);
+    amount.connect(target);
+    const taps = [amount.gain];
+    if (v.pulse > 0 && v.cents > 0) {
+      // Pulse: the note gets a little louder as it swings one way and softer the other, as a player's breath or
+      // bow does. Same swing, same Delay and Rise, and it follows the depth signal, so a Vibrato lane at 0 stills it;
+      // a lane drawn deeper than the card's Depth gives the full Pulse and no more.
+      const swell = ctx.createGain(); // in the note's path: 1, plus the swing
+      const reach = ctx.createGain();
+      const per = ctx.createGain(); // the depth signal is in cents: scaled to 0..1 for the curve below
+      const cap = ctx.createWaveShaper();
+      const top = 10 ** (v.pulse / 20) - 1;
+      const curve = new Float32Array(257);
+      for (let i = 0; i < curve.length; i += 1) {
+        const cents = ((i / (curve.length - 1)) * 2 - 1) * VIBRATO_MAX_CENTS;
+        curve[i] = cents <= 0 ? 0 : top * Math.min(1, cents / v.cents);
+      }
+      cap.curve = curve;
+      swell.gain.value = 1;
+      reach.gain.value = 0;
+      per.gain.value = 1 / VIBRATO_MAX_CENTS;
+      v.depth.connect(per);
+      per.connect(cap);
+      cap.connect(reach.gain);
+      env.connect(reach);
+      reach.connect(swell.gain);
+      voice.source.disconnect();
+      voice.source.connect(swell);
+      swell.connect(voice.rumble || voice.gain);
+      nodes.push(swell, reach, per, cap);
+      taps.push(per);
+    }
+    osc.start(from);
+    voice.vibrato = { nodes, sources, depth: v.depth, amount, taps };
+  }
+
+  function endVibrato(voice, at) {
+    if (!voice.vibrato) return;
+    voice.vibrato.sources.forEach((n) => { try { n.stop(at); } catch (err) {  } });
+  }
+
+  function dropVibrato(voice) {
+    const vib = voice.vibrato;
+    if (!vib) return;
+    voice.vibrato = null;
+    vib.sources.forEach((n) => { try { n.stop(); } catch (err) {  } });
+    (vib.taps || [vib.amount.gain]).forEach((tap) => { try { vib.depth.disconnect(tap); } catch (err) {  } });
+    vib.nodes.forEach((n) => { try { n.disconnect(); } catch (err) {  } });
+  }
+
   function stopVoice(voice, time) {
     const t = Math.max(time, ctx.currentTime);
     if (voice.releaseAt != null && voice.releaseAt <= t) return;
     voice.stopped = true;
     voice.releaseAt = t;
+    endVibrato(voice, t + (voice.release ?? release) + 0.02);
     const g = voice.gain.gain;
     
     const level = levelAt(voice, t);
@@ -16514,8 +16793,11 @@ function createSampler(ctx, kit, zones) {
       active.delete(voice);
       gain.disconnect();
       if (rumble) rumble.disconnect();
+      dropVibrato(voice);
       if (lastVoice === voice) lastVoice = null;
     };
+    const vib = opts.vibrato;
+    if (vib && held && !isDrum && held > vib.delay + VIBRATO_MIN_HOLD) addVibrato(voice, vib, time);
 
     if (held && (zone.loopFrames || !isDrum || gated)) {
       if (gated && opts.gateRelease) voice.release = Math.max(release, opts.gateRelease);
@@ -18075,6 +18357,12 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
     const sends = track.sends || {};
     if (!laneOwns(track, ['reverb'])) paramSetShared(player.sendReverb.gain, Math.max(0, Math.min(100, sends.reverb || 0)) / 100);
 
+    const vibrato = readVibrato(track.vibrato);
+    if (vibrato.on || player.vibDepth) {
+      const depth = ensureVibrato(player);
+      if (depth && !laneOwns(track, ['vibrato'])) paramSetShared(depth.offset, vibrato.on ? vibrato.depth : 0);
+    }
+
     const fx = (track.effects || []).find((e) => e.typeId === 'filter');
     const on = Boolean(fx && !fx.bypass) || filterLaneAnywhere(track);
     if (player.filter && on) {
@@ -18240,6 +18528,44 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
       .filter(Boolean);
   }
 
+  // The track's vibrato depth in cents, as a signal: every sounding note's vibrato is scaled by it.
+  function ensureVibrato(player) {
+    if (player.vibDepth) return player.vibDepth;
+    if (typeof ctx.createConstantSource !== 'function' || !vibratoSuits(player.kit)) return null;
+    const depth = ctx.createConstantSource();
+    depth.offset.value = 0;
+    depth.start();
+    player.vibDepth = depth;
+    return depth;
+  }
+
+  function vibratoLaneAnywhere(track) {
+    return sectionsInPlay().some((section) => laneOf(section.clips[track.id], 'vibrato').length > 0);
+  }
+
+  // What a note needs to know to waver: the speed at its section's tempo, when to start, and the track's depth.
+  function vibratoForNote(track, player, ev) {
+    if (!vibratoSuits(player.kit)) return null;
+    const v = readVibrato(track.vibrato);
+    const song = getSong();
+    const section = song.sections[ev.sectionId];
+    const drawn = Boolean(section && laneOf(section.clips[track.id], 'vibrato').length);
+    if (!(v.on || drawn)) return null;
+    const depth = ensureVibrato(player);
+    if (!depth) return null;
+    const spt = ev.secondsPerTick;
+    const bpm = spt > 0 ? 60 / (spt * PPQ) : song.bpm;
+    const hz = rateHz(v.rate, bpm, section ? sectionBeats(song, section) : 4);
+    let rateBy = 1;
+    let scale = 1;
+    if (v.variation > 0) {
+      const [r, d] = vibratoDice(`${track.id}|${ev.sectionId}|${(ev.note && ev.note.id) || ''}`);
+      rateBy = 1 + (v.variation / 100) * VIBRATO_VARY_RATE * r;
+      scale = 1 + (v.variation / 100) * VIBRATO_VARY_DEPTH * d;
+    }
+    return { hz: hz * rateBy, scale, delay: v.delay / 1000, rise: v.rise / 1000, bend: v.bend, depth, pulse: v.pulse, cents: v.depth };
+  }
+
   function filterLaneAnywhere(track) {
     return sectionsInPlay().some((section) => {
       const clip = section.clips[track.id];
@@ -18327,7 +18653,7 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
   // A sample and a half. Firefox files automation by whole samples, so a millionth of a second "after" a point
   // landed on the point's own sample, and cancelling from there removed the point too.
   const JUST_AFTER = 1.5 / ctx.sampleRate;
-  const LIVE_PARTS = ['volume', 'pan', 'reverb', 'filter', 'tremolo', 'duck', 'echo', 'sweep'];
+  const LIVE_PARTS = ['volume', 'pan', 'reverb', 'filter', 'tremolo', 'vibrato', 'duck', 'echo', 'sweep'];
 
   function rememberPass(ev) {
     const secondsPerTick = ev.secondsPerTick || 0;
@@ -18437,6 +18763,10 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
         return JSON.stringify([laneId, laneId ? lane(laneId) : lane('cutoff')]);
       }
       case 'tremolo': return JSON.stringify([track.tremolo || null, lane('tremolo')]);
+      case 'vibrato': {
+        const v = readVibrato(track.vibrato);
+        return player.vibDepth || v.on || lane('vibrato').length ? JSON.stringify([v.on ? v.depth : 0, lane('vibrato')]) : '';
+      }
       case 'duck': {
         const duck = track.duck;
         const triggers = duck && duck.on ? collectDuckTriggers(song, section, pass.secondsPerTick, duck) : [];
@@ -18488,6 +18818,15 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
       case 'tremolo':
         writeTremolo(track, player, clip, pass, from);
         return;
+      case 'vibrato': {
+        // The lane is the depth in cents where one is drawn; elsewhere the card's Depth, or nothing if it is off.
+        const v = readVibrato(track.vibrato);
+        const lane = laneOf(clip, 'vibrato');
+        if (!(v.on || lane.length || player.vibDepth)) return;
+        const depth = ensureVibrato(player);
+        if (depth) writeLane(depth.offset, lane, (cents) => Math.max(0, Math.min(VIBRATO_MAX_CENTS, cents)), v.on ? v.depth : 0, pass, from, `${track.id}:vibrato`);
+        return;
+      }
       case 'sweep':
         writeSweeps(track, player, section, pass, song, from);
         return;
@@ -18808,6 +19147,10 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
       try { v.src.stop(); } catch (err) {  }
       try { v.fade.disconnect(); } catch (err) {  }
     });
+    if (p.vibDepth) {
+      try { p.vibDepth.stop(); } catch (err) {  }
+      p.vibDepth.disconnect();
+    }
     [p.filter, p.tremolo, p.automation, p.duck, p.gain, p.pan, p.sendReverb, p.echoSend]
       .forEach((n) => n && n.disconnect && n.disconnect());
     players.delete(trackId);
@@ -18907,6 +19250,7 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
       gateRelease: gateReleaseFor(getSong().bpm, ev.durationSeconds),
       accent: ev.note.flags && ev.note.flags.accent,
       slide: ev.note.flags && ev.note.flags.slide,
+      vibrato: vibratoForNote(track, player, ev),
     });
     return at;
   }
@@ -21818,7 +22162,7 @@ function expandRemoteSong(doc) {
   return song;
 }
 
-const BUILD_STAMP = '2026-11-27 13:10';
+const BUILD_STAMP = '2026-11-28 16:15';
 
 function mountApp(root, options = {}) {
   const store = createStore(options.song);
@@ -22608,6 +22952,7 @@ function mountApp(root, options = {}) {
       case 'pan': return (track.pan || 0) * 100;
       case 'reverb': return Math.round((track.sends || {}).reverb || 0);
       case 'tremolo': return Math.round((track.tremolo || {}).depth || 0);
+      case 'vibrato': return readVibrato(track.vibrato).depth;
       case 'timing': return Math.round(track.timing || 0);
       case 'lowpass':
       case 'cutoff':
@@ -22637,7 +22982,7 @@ function mountApp(root, options = {}) {
         title: 'Automate',
         current: auto.paramId,
         
-        options: PARAMS.map((p) => ({
+        options: PARAMS.filter((p) => p.id !== 'vibrato' || vibratoSuits(kitById(store.activeTrack().kitId, store.activeTrack()))).map((p) => ({
           id: p.id,
           label: hasAutomation(currentClip(), p.id) ? `${p.label} \u00b7` : p.label,
         })),
