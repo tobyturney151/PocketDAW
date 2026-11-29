@@ -4327,6 +4327,7 @@ function createStore(initialSong) {
       exportResult: null, // a finished file waiting to be shared or saved
       exporting: null, // an export under way: { stage, fraction, cancel }, shown in the export sheet
       selectionMenu: false, // the small menu over a fresh selection
+      pickTarget: null, // the columns or rows a hold on the ruler or the note names picked, for Copy and Paste
       screen: 'editor', // 'library' | 'arrange' | 'editor' — what is on top
       library: { tab: 'collections', project: null }, // the library's own state
       cameFrom: null, // where the arrangement screen goes back to
@@ -4430,10 +4431,20 @@ function createStore(initialSong) {
       lastNoteDuration: null,
       viewLo: kit.range ? kit.range.lo : 36,
       viewHi: kit.range ? kit.range.hi : 84,
+      // Nothing of the last song's editing: no selection, no start mark (it would start the new song part-way), no
+      // automation lane open.
+      selection: [],
+      cueTick: 0,
+      automation: { on: false, paramId: 'volume' },
     });
     state.ui.sheet = null;
     state.ui.menu = null;
     state.ui.prompt = null;
+    state.ui.sectionMenu = null;
+    state.ui.selectionMenu = false;
+    state.ui.pickTarget = null;
+    state.ui.vocalPanel = null;
+    state.ui.exportResult = null; // the last song's exported file
     emit();
   }
 
@@ -6562,22 +6573,35 @@ function addNotes(song, ctx, specs) {
   };
 }
 
-function copyNotesData(song, ctx, ids) {
+// `from` is the columns or rows held when the notes were picked that way (the selection menu's pick target). From
+// columns, times count from the first column held, so an empty first column or a note off the grid keeps its place.
+// From rows, times stay where they are (counted from the section's start) and the top row held is `topPitch`, the row
+// a paste into rows lines up with. Otherwise times count from the first note and `topPitch` is the top note's row.
+function copyNotesData(song, ctx, ids, { from = null } = {}) {
   const clip = clipOf(song, ctx);
   if (!clip) return null;
   const notes = clip.notes.filter((n) => ids.includes(n.id));
   if (!notes.length) return null;
-  
-  const originTick = Math.min(...notes.map((n) => n.start));
+
+  const earliest = Math.min(...notes.map((n) => n.start));
+  const originTick = from && from.axis === 'cols' ? Math.min(earliest, from.tick) : from && from.axis === 'rows' ? 0 : earliest;
   const lanes = drumLanes(song, ctx);
-  
-  const first = notes.filter((n) => n.start === originTick);
+
+  const first = notes.filter((n) => n.start === earliest);
   const anchorPitch = lanes
     ? first.reduce((low, n) => (lanes.indexOf(n.pitch) > lanes.indexOf(low.pitch) ? n : low), first[0]).pitch
     : Math.min(...first.map((n) => n.pitch));
+  const topPitch = from && from.axis === 'rows' && from.pitches && from.pitches.length
+    ? from.pitches[0]
+    : lanes
+      ? notes.reduce((top, n) => (lanes.indexOf(n.pitch) < lanes.indexOf(top.pitch) ? n : top), notes[0]).pitch
+      : Math.max(...notes.map((n) => n.pitch));
   return {
     kind: 'notes',
     anchorPitch,
+    topPitch,
+    originTick,
+    from: from ? from.axis : null,
     notes: notes.map((n) => ({
       dTick: n.start - originTick,
       pitch: n.pitch,
@@ -6619,6 +6643,31 @@ function pasteNotesAt(song, ctx, data, { tick, pitch, key, scaleId, lengthBars }
   const fitted = lanes ? specs : fitIntoRange(specs, range);
   if (!fitted.length) return null;
   return addNotes(song, ctx, fitted);
+}
+
+// Paste into held columns or rows: as pasteNotesAt, and a note already on the same row at the same tick as a pasted
+// one gives way to it, so a pattern pasted over itself doesn't stack. One undo step.
+function pasteNotesOver(song, ctx, data, opts) {
+  const step = pasteNotesAt(song, ctx, data, opts);
+  if (!step) return null;
+  const clip = clipOf(song, ctx);
+  const fresh = new Set(step.notes.map((n) => n.id));
+  const spots = new Set(step.notes.map((n) => `${n.pitch}:${n.start}`));
+  const clash = clip.notes.filter((n) => !fresh.has(n.id) && spots.has(`${n.pitch}:${n.start}`)).map((n) => n.id);
+  const cleared = clash.length ? removeNotes(song, ctx, clash) : null;
+  return {
+    ...step,
+    label: 'Paste notes',
+    replaced: cleared ? cleared.count : 0,
+    undo: () => {
+      if (cleared) cleared.undo();
+      step.undo();
+    },
+    redo: () => {
+      step.redo();
+      if (cleared) cleared.redo();
+    },
+  };
 }
 
 function setNoteDefault(song, trackId, field, value) {
@@ -7342,8 +7391,30 @@ function attachGestures({ canvas, store, getLayout, getScroll, setScroll, onChan
     const anchor = axis === 'cols' ? pickColumn(layout, p.x) : pickRowIndex(layout, p.y);
     if (anchor < 0) return;
     drag = { kind: 'pick', axis, anchor, current: anchor, x: p.x, y: p.y, startX: p.x, startY: p.y, moved: true };
-    store.setUi({ selectionMenu: false });
+    store.setUi({ selectionMenu: false, pickTarget: null });
     applyPick();
+  }
+
+  // The menu after an empty hold, offering only Paste, is showing.
+  function pasteMenuShowing() {
+    const { ui, view } = store.state;
+    const pick = ui.pickTarget;
+    const clip = ui.clipboard;
+    return Boolean(ui.selectionMenu && pick && !pick.ids.length && !(view.selection || []).length
+      && pick.sectionId === view.activeSectionId && pick.trackId === view.activeTrackId
+      && clip && clip.kind === 'notes' && clip.notes && clip.notes.length);
+  }
+
+  // What a hold picked, for the selection menu: the columns' first tick and end, or the rows' pitches top first, with
+  // the notes it selected (the menu uses it only while that is still the selection).
+  function pickTargetOf(d, layout, ids) {
+    const base = { ids: ids.slice(), sectionId: store.state.view.activeSectionId, trackId: store.state.view.activeTrackId };
+    if (d.axis === 'cols') {
+      return { ...base, axis: 'cols', tick: Math.min(d.anchor, d.current), endTick: Math.max(d.anchor, d.current) + layout.gridTicks };
+    }
+    const a = Math.min(d.anchor, d.current);
+    const b = Math.max(d.anchor, d.current);
+    return { ...base, axis: 'rows', pitches: layout.rows.slice(a, b + 1).map((r) => r.midi) };
   }
 
   function updatePick() {
@@ -7576,7 +7647,7 @@ function attachGestures({ canvas, store, getLayout, getScroll, setScroll, onChan
 
     if (!hit) {
       drag = beginPan(p, 'xy');
-      if (hasSelection) drag.clearOnTap = true;
+      if (hasSelection || pasteMenuShowing()) drag.clearOnTap = true;
       else drag.create = { pitch: row.midi, tick };
       drag.longPress = timers.setTimeout(guard(() => {
         if (!drag || drag.moved || drag.kind !== 'pan') return;
@@ -7844,7 +7915,11 @@ function attachGestures({ canvas, store, getLayout, getScroll, setScroll, onChan
     if (drag.kind === 'pick') {
       endPick();
       const chosen = store.state.view.selection || [];
-      store.setUi({ selectionMenu: chosen.length > 0 });
+      // The menu opens on release when the hold took notes, and also on an empty hold when notes are on the clipboard,
+      // so they can be pasted there.
+      const clip = store.state.ui.clipboard;
+      const canPaste = Boolean(clip && clip.kind === 'notes' && clip.notes && clip.notes.length);
+      store.setUi({ pickTarget: pickTargetOf(drag, getLayout(), chosen), selectionMenu: chosen.length > 0 || canPaste });
       drag = null;
       onChange();
       return;
@@ -17469,6 +17544,8 @@ function createOutput(ctx, {
 const LOOK_AHEAD_SECONDS = 0.28;
 const TIMER_INTERVAL_MS = 25;
 
+const REJOIN_LEAD_SECONDS = 0.03; // how soon a track's new instrument takes over what it is playing
+
 function createTransport({
   ctx,
   getSong,
@@ -17678,7 +17755,65 @@ function createTransport({
     if (notes.length) onEvent({ kind: 'chase', time: anchorTime, notes });
   }
 
-  
+  // A track's instrument changed while playing (the engine has built its new player): what the track is playing
+  // carries on in the new sound at once. Notes under way are joined where they have got to, as when play starts
+  // part-way (the engine's `chase`, given every note of the track since its section began, so a note cut off by a
+  // later one stays off), and the notes already queued for the old player, up to the look-ahead, are queued again.
+  function rejoinTrack(trackId, { lead = REJOIN_LEAD_SECONDS } = {}) {
+    if (!playing) return;
+    const song = getSong();
+    const m = ensureMap();
+    const total = m.totalTicks || 1;
+    const at = ctx.currentTime + lead;
+    const atTick = Math.max(anchorTick, Math.floor(timeToTick(at)));
+    let sectionId = getSectionId();
+    let segStart;
+    if (mode === 'song') {
+      const timeline = songTimeline(song);
+      if (!timeline.totalTicks) return;
+      const within = wrapTick(atTick, timeline.totalTicks);
+      const seg = segmentAt(timeline, within);
+      if (!seg) return;
+      sectionId = seg.sectionId;
+      segStart = atTick - (within - seg.startTick);
+    } else {
+      segStart = atTick - wrapTick(atTick, loopTicks());
+    }
+    const upTo = Math.max(atTick, scheduledUpTo);
+    const events = mode === 'song'
+      ? collectSongEvents({ song, fromTick: segStart, toTick: upTo, startTick: segStart })
+      : collectEvents({ song, sectionId, fromTick: segStart, toTick: upTo });
+    const here = wrapTick(atTick, total);
+    const hereSeconds = m.toSeconds(here);
+    const under = [];
+    const queued = [];
+    for (const ev of events) {
+      if (ev.kind === 'segment' || !ev.note || ev.trackId !== trackId) continue;
+      if (ev.tick < atTick) {
+        const from = here - (atTick - ev.tick);
+        if (from < 0) continue;
+        const secondsPerTick = m.secondsPerTickAt(from);
+        const startSeconds = m.toSeconds(from);
+        const lengthSeconds = Number.isFinite(ev.endTick)
+          ? m.toSeconds(Math.min(total, from + (ev.endTick - ev.tick))) - startSeconds
+          : ev.duration * secondsPerTick;
+        const into = hereSeconds - startSeconds;
+        under.push({ ...ev, time: at, secondsPerTick, into, left: lengthSeconds - into, endTick: Number.isFinite(ev.endTick) ? ev.endTick : ev.tick + ev.duration });
+      } else {
+        queued.push(ev);
+      }
+    }
+    if (under.length) onEvent({ kind: 'chase', time: at, notes: under });
+    for (const ev of queued) {
+      const time = Math.max(ctx.currentTime, tickToTime(ev.tick));
+      const within = ev.tick % total;
+      const secondsPerTick = m.secondsPerTickAt(within);
+      const durationSeconds = Number.isFinite(ev.endTick) ? tickToTime(ev.endTick) - tickToTime(ev.tick) : ev.duration * secondsPerTick;
+      onEvent({ ...ev, time, secondsPerTick, durationSeconds });
+    }
+  }
+
+
   function play({ at = null } = {}) {
     if (playing) return;
     playing = true;
@@ -17822,6 +17957,7 @@ function createTransport({
     tick,
     setMode,
     jump,
+    rejoinTrack,
     currentSectionId,
     get mode() {
       return mode;
@@ -18293,6 +18429,33 @@ function createReturns(ctx, master, settings = DEFAULT_RETURNS) {
     get decay() {
       return params ? params.decay : 0;
     },
+    // Empties the room (another song opened): its core, the worklet or the recorded response, is built afresh with
+    // the same settings, so the last song's tail is gone. The engine fades the master out first.
+    clear() {
+      if (disposed) return;
+      try {
+        if (node) {
+          const old = node;
+          node = new AudioWorkletNode(ctx, CREAMCOAT_PROCESSOR, {
+            numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
+          });
+          node.connect(into);
+          try { old.disconnect(); } catch (err) {  }
+          apply();
+          connectInput();
+        } else if (convolver) {
+          const old = convolver;
+          convolver = ctx.createConvolver();
+          convolver.normalize = false;
+          if (old.buffer) convolver.buffer = old.buffer;
+          convolver.connect(into);
+          try { old.disconnect(); } catch (err) {  }
+          connectInput();
+        }
+      } catch (err) {
+        // keep the room as it was
+      }
+    },
     dispose() {
       disposed = true;
       [reverbIn, node, convolver, highCut, trim].forEach((n) => n && n.disconnect && n.disconnect());
@@ -18318,11 +18481,14 @@ function softCeilingCurve(knee = CEILING_KNEE, n = 2049) {
 const PREVIEW_SECONDS = 2;
 const PREVIEW_FADE = 0.4;
 
+const MASTER_LEVEL = 0.6;
+const RESET_FADE_SECONDS = 0.015; // the master's fade when another song is opened
+
 function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers , doc = globalThis.document, preferMedia = true , onOutputFallback, output: providedOutput = null, takeCue, onPlayingChange, vocals = vocalRenderer }) {
   const loader = createKitLoader({ ctx, fetchAudio });
   const master = ctx.createGain();
   
-  master.gain.value = 0.6;
+  master.gain.value = MASTER_LEVEL;
 
   
   const output = providedOutput || createOutput(ctx, {
@@ -18376,7 +18542,19 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
       applyMix(existing, track, { ramp: false });
       return existing;
     }
-    if (existing) disposePlayer(track.id);
+    // A different instrument on a track that had one (changed in the track sheet). While playing, the old player
+    // keeps sounding (out of the map, in `retiring`) until the new one is loaded, then hands over what the track is
+    // playing (takeOver, below); stopped, it goes at once.
+    const replacing = Boolean(existing);
+    if (existing) {
+      const keep = transport.playing && existing.sampler && existing.kit && existing.kit.kind !== 'audio' && !retiring.has(track.id);
+      if (keep) {
+        players.delete(track.id);
+        retiring.set(track.id, existing);
+      } else {
+        disposePlayer(track.id);
+      }
+    }
 
     const kit = kitById(track.kitId, track);
 
@@ -18442,7 +18620,61 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
     players.set(track.id, player);
     applyMix(player, track, { ramp: false });
     returns.setUsed(sendsInUse());
+    if (replacing) takeOver(track.id, player);
     return player;
+  }
+
+  // While playing, a track's new player takes over at once: its lanes, tremolo, ducking and echo are written for the
+  // passes already playing (their keys for the track are dropped, so refreshLive writes them all), and once its sounds
+  // are loaded the old player fades out over RETIRE_FADE_SECONDS as the transport hands the new one the notes under
+  // way, joined where they have got to, and the notes queued ahead. Changed again before it loaded, the latest one takes
+  // over from the player that was sounding.
+  function takeOver(trackId, player) {
+    const settle = () => {
+      const old = retiring.get(trackId);
+      if (old) retiring.delete(trackId);
+      return old || null;
+    };
+    if (!transport.playing) {
+      const old = settle();
+      if (old) teardownPlayer(old);
+      return;
+    }
+    livePasses.forEach((p) => p.keys.delete(trackId));
+    player.ready
+      .then((sampler) => {
+        if (players.get(trackId) !== player) return;
+        const old = settle();
+        if (!sampler || !transport.playing) {
+          if (old) teardownPlayer(old);
+          return;
+        }
+        if (old) retire(old, ctx.currentTime + REJOIN_LEAD_SECONDS);
+        refreshLive();
+        transport.rejoinTrack(trackId);
+      })
+      .catch(() => {
+        if (players.get(trackId) !== player) return;
+        const old = settle();
+        if (old) retire(old, ctx.currentTime);
+      });
+  }
+
+  // A player on its way out: nothing queued from `at` on starts, it fades out over RETIRE_FADE_SECONDS from `at`, and
+  // then it is taken apart.
+  const retiring = new Map(); // trackId -> the player a new instrument is taking over from, sounding until that loads
+  const RETIRE_FADE_SECONDS = 0.02;
+  function retire(p, at) {
+    try { if (p.sampler && p.sampler.cancelFrom) p.sampler.cancelFrom(at); } catch (err) {  }
+    try {
+      p.gain.gain.cancelScheduledValues(at);
+      p.gain.gain.setValueAtTime(p.gain.gain.value, at);
+      p.gain.gain.linearRampToValueAtTime(0, at + RETIRE_FADE_SECONDS);
+    } catch (err) {  }
+    const host = timers && typeof timers.setTimeout === 'function' ? timers : globalThis;
+    const ms = Math.max(0, at - ctx.currentTime + RETIRE_FADE_SECONDS) * 1000 + 40;
+    if (typeof host.setTimeout === 'function') host.setTimeout(() => { try { teardownPlayer(p); } catch (err) {  } }, ms);
+    else teardownPlayer(p);
   }
 
   function clampPan(value) {
@@ -18787,6 +19019,16 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
     song.tracks.forEach((track) => {
       const player = players.get(track.id);
       if (!player) return;
+      // A different instrument: its player is built now (and its sounds loaded), not at the track's next note, so
+      // while playing it takes over at once (takeOver).
+      if (player.kitId !== track.kitId) {
+        try {
+          ensurePlayer(track);
+        } catch (err) {
+          reportOnce(`instrument ${track.id}: ${(err && err.message) || 'refused'}`);
+        }
+        return;
+      }
       try {
         applyMix(player, track);
       } catch (err) {
@@ -19312,6 +19554,11 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
   function disposePlayer(trackId) {
     const p = players.get(trackId);
     if (!p) return;
+    teardownPlayer(p);
+    players.delete(trackId);
+  }
+
+  function teardownPlayer(p) {
     if (p.sampler) p.sampler.dispose();
     if (p.edge) p.edge.dispose();
     if (p.chorus) p.chorus.dispose();
@@ -19329,7 +19576,41 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
     }
     [p.filter, p.tremolo, p.automation, p.duck, p.gain, p.pan, p.sendReverb, p.echoSend]
       .forEach((n) => n && n.disconnect && n.disconnect());
-    players.delete(trackId);
+  }
+
+  // Another song opened: stop, and keep nothing of the last one, sounding (a held pad, an echo, the room's tail) or
+  // waiting (its tracks' players and effects, the passes queued ahead). The master fades out over
+  // RESET_FADE_SECONDS, the old players and the room's core are taken away, and the master comes back. The players are
+  // out of the map at once, so the new song's tracks get their own even if a track id is the same. The output, the
+  // master chain and the decoded sounds stay, so the next play starts as quickly as ever.
+  function reset() {
+    stop();
+    const now = ctx.currentTime;
+    try {
+      master.gain.cancelScheduledValues(now);
+      master.gain.setValueAtTime(master.gain.value, now);
+      master.gain.linearRampToValueAtTime(0, now + RESET_FADE_SECONDS);
+    } catch (err) {  }
+    const retired = [...players.values(), ...retiring.values()];
+    retiring.clear();
+    players.clear();
+    livePasses = [];
+    silencedTrack = null;
+    const finish = () => {
+      retired.forEach((p) => { try { teardownPlayer(p); } catch (err) {  } });
+      if (returns.clear) returns.clear();
+      const t = ctx.currentTime;
+      try {
+        master.gain.cancelScheduledValues(t);
+        master.gain.setValueAtTime(0, t);
+        master.gain.linearRampToValueAtTime(MASTER_LEVEL, t + 0.005);
+      } catch (err) {
+        master.gain.value = MASTER_LEVEL;
+      }
+    };
+    const host = timers && typeof timers.setTimeout === 'function' ? timers : globalThis;
+    if (typeof host.setTimeout === 'function') host.setTimeout(finish, (RESET_FADE_SECONDS + 0.025) * 1000);
+    else finish();
   }
 
   
@@ -19502,6 +19783,8 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
     },
     onStop: (time) => {
       for (const p of players.values()) if (p.sampler) p.sampler.allNotesOff(time);
+      retiring.forEach((p) => retire(p, Math.max(time || 0, ctx.currentTime)));
+      retiring.clear();
       releaseLive(time);
       if (output.setActive) output.setActive(false);
       if (onPlayingChange) onPlayingChange(false);
@@ -19557,6 +19840,8 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
     stop();
     output.dispose();
     for (const id of [...players.keys()]) disposePlayer(id);
+    retiring.forEach((p) => { try { teardownPlayer(p); } catch (err) {  } });
+    retiring.clear();
     master.disconnect();
     returns.dispose();
     if (limiter) limiter.disconnect();
@@ -19589,7 +19874,8 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
     },
     limiter,
     dispose,
-    
+    reset,
+
     handleEvent,
     refreshLive,
     
@@ -22390,7 +22676,7 @@ function expandRemoteSong(doc) {
   return song;
 }
 
-const BUILD_STAMP = '2026-11-28 20:40';
+const BUILD_STAMP = '2026-11-29 13:25';
 
 function mountApp(root, options = {}) {
   const store = createStore(options.song);
@@ -22552,6 +22838,16 @@ function mountApp(root, options = {}) {
 
   let auditionFn = null; // external hook, kept for tests and future input adapters
   let engine = null;
+  // Another song opened (from the library, an import, a new song, a copy): the player stops and starts afresh, with
+  // nothing of the last song left in it (engine.reset), then loads the new song's sounds.
+  let songInEngine = store.state.song;
+  store.subscribe((state) => {
+    if (state.song === songInEngine) return;
+    songInEngine = state.song;
+    if (!engine) return;
+    engine.reset();
+    engine.ensureAll().catch(() => {});
+  });
   let pointerDown = false;
   let placeArrangePlayhead = null;
   let paintArrangePlay = null;
@@ -23478,44 +23774,125 @@ function mountApp(root, options = {}) {
   }
 
   
+  // The columns or rows a hold on the ruler or the note names picked, while they are still what is selected (and in
+  // the section and track in view).
+  function livePick() {
+    const pick = store.state.ui.pickTarget;
+    if (!pick || pick.sectionId !== store.state.view.activeSectionId || pick.trackId !== store.state.view.activeTrackId) return null;
+    const ids = selectionIds();
+    return pick.ids.length === ids.length && pick.ids.every((id, i) => id === ids[i]) ? pick : null;
+  }
+
+  function canPasteNotes() {
+    const clip = store.state.ui.clipboard;
+    return Boolean(clip && clip.kind === 'notes' && clip.notes && clip.notes.length);
+  }
+
+  // Paste into held columns or rows. Into columns: the clipboard's first column (or first note, if it wasn't copied
+  // from columns) lands on the first column held, pitches as copied. Into rows: its top row (or top note) lands on the
+  // top row held, times as copied. Notes past the section's end are left out; a note on the same row at the same tick
+  // gives way.
+  function pasteIntoPick(pick) {
+    const clipboard = store.state.ui.clipboard;
+    if (!pick || !canPasteNotes()) return;
+    const settings = activeSettings(store.state);
+    const into = pick.axis === 'cols'
+      ? { data: clipboard, tick: pick.tick, pitch: clipboard.anchorPitch }
+      : { data: { ...clipboard, anchorPitch: clipboard.topPitch ?? clipboard.anchorPitch }, tick: clipboard.originTick || 0, pitch: pick.pitches[0] };
+    const step = store.run((song) => pasteNotesOver(song, ctx(), into.data, {
+      tick: into.tick,
+      pitch: into.pitch,
+      key: settings.key,
+      scaleId: settings.scaleId,
+      lengthBars: store.activeSection().lengthBars,
+    }));
+    store.setUi({ pickTarget: null, selectionMenu: false });
+    if (step) {
+      store.setView({ selection: step.notes.map((n) => n.id), selectedNoteId: null });
+      const left = clipboard.notes.length - step.notes.length;
+      flash(left > 0 ? `Pasted ${step.notes.length} · ${left} past the end of the section` : `Pasted ${step.notes.length} note${step.notes.length === 1 ? '' : 's'}`, 1200);
+    } else {
+      store.setView({ selection: [], selectedNoteId: null });
+      flash('No room there');
+    }
+    render();
+  }
+
+  // The band over the columns or rows held, while the menu offers to paste there and none of their notes is selected.
+  function pickBand() {
+    if (!store.state.ui.selectionMenu || selectionIds().length) return null;
+    const pick = livePick();
+    if (!pick) return null;
+    const l = layout();
+    if (pick.axis === 'cols') {
+      const floor = HEADER_HEIGHT + l.contentHeight - scroll.y;
+      return { x1: l.tickToX(pick.tick), y1: HEADER_HEIGHT, x2: l.tickToX(pick.endTick), y2: Math.max(HEADER_HEIGHT + 1, Math.min(floor, canvas.clientHeight || floor)), pick: 'cols' };
+    }
+    const rows = pick.pitches.map((m) => l.rowByPitch.get(m)).filter(Boolean);
+    if (!rows.length) return null;
+    return {
+      x1: 0,
+      y1: HEADER_HEIGHT - scroll.y + Math.min(...rows.map((r) => r.y)),
+      x2: Math.max(1, canvas.clientWidth || 4000),
+      y2: HEADER_HEIGHT - scroll.y + Math.max(...rows.map((r) => r.y + r.height)),
+      pick: 'rows',
+    };
+  }
+
   function renderSelectionMenu() {
     clear(popover);
     const ids = selectionIds();
-    if (!store.state.ui.selectionMenu || !ids.length) {
+    const pick = livePick();
+    const pasteHere = Boolean(pick) && canPasteNotes();
+    if (!store.state.ui.selectionMenu || (!ids.length && !pasteHere)) {
       popover.style.display = 'none';
       return;
     }
     const l = layout();
     const wanted = new Set(ids);
     const notes = currentClip().notes.filter((n) => wanted.has(n.id));
-    if (!notes.length) {
+    if (!notes.length && !pasteHere) {
       popover.style.display = 'none';
       return;
     }
+    const gridW = canvas.clientWidth || 380;
+    const gridH = canvas.clientHeight || 600;
 
-    const left = Math.min(...notes.map((n) => l.tickToX(n.start)));
-    const right = Math.max(...notes.map((n) => l.tickToX(n.start + n.duration)));
-    const rows = notes.map((n) => l.rowByPitch.get(n.pitch)).filter(Boolean);
-    const top = HEADER_HEIGHT - scroll.y + Math.min(...rows.map((r) => r.y));
-    const bottom = HEADER_HEIGHT - scroll.y + Math.max(...rows.map((r) => r.y + r.height));
+    let left, right, top, bottom;
+    if (notes.length) {
+      left = Math.min(...notes.map((n) => l.tickToX(n.start)));
+      right = Math.max(...notes.map((n) => l.tickToX(n.start + n.duration)));
+      const rows = notes.map((n) => l.rowByPitch.get(n.pitch)).filter(Boolean);
+      top = HEADER_HEIGHT - scroll.y + Math.min(...rows.map((r) => r.y));
+      bottom = HEADER_HEIGHT - scroll.y + Math.max(...rows.map((r) => r.y + r.height));
+    } else {
+      // An empty hold: the menu goes beside the band held.
+      const band = pickBand() || { x1: l.labelWidth, x2: gridW, y1: HEADER_HEIGHT, y2: gridH };
+      left = Math.max(l.labelWidth, Math.min(band.x1, band.x2));
+      right = Math.min(gridW, Math.max(band.x1, band.x2));
+      top = Math.max(HEADER_HEIGHT, Math.min(band.y1, band.y2));
+      bottom = Math.min(gridH, Math.max(band.y1, band.y2));
+    }
 
     const allAccented = notes.every((n) => n.flags && n.flags.accent);
 
-    const items = [
+    const paste = ['Paste', () => pasteIntoPick(pick)];
+    const items = !notes.length ? [paste] : [
       ['Move / Stretch', () => {
         store.setUi({ selectionMenu: false });
         flash('Drag the notes to move them, or their right edge sideways to stretch');
         render();
       }],
       ['Copy', () => {
-        
+
         const selection = selectionIds();
-        const data = copyNotesData(store.state.song, ctx(), selection);
+        const data = copyNotesData(store.state.song, ctx(), selection, { from: livePick() });
         store.setUi({ clipboard: data, selectionMenu: false });
         store.setView({ selection: [], selectedNoteId: null });
         if (data) flash('Copied to clipboard', 800);
         render();
       }],
+      ...(pasteHere ? [paste] : []),
       ['Duplicate', () => {
         const step = editSelection((song, sel) =>
           duplicateNotes(song, ctx(), sel, { dTick: selectionSpan(), lengthBars: sectionBars() }));
@@ -23542,8 +23919,6 @@ function mountApp(root, options = {}) {
     popover.style.display = 'flex';
     // Each note's rectangle where it shows (right of the note names, under the ruler), so the menu can keep clear of
     // the selected ones first and the rest after.
-    const gridW = canvas.clientWidth || 380;
-    const gridH = canvas.clientHeight || 600;
     const shown = (n) => {
       const r = l.rowByPitch.get(n.pitch);
       if (!r) return null;
@@ -24731,10 +25106,10 @@ function mountApp(root, options = {}) {
       scrollY: scroll.y,
       automation: automationLayer(),
       ghost: pasteGhost,
-      marquee: marquee
+      marquee: (marquee
         && marquee.sectionId === store.state.view.activeSectionId
         && marquee.trackId === store.state.view.activeTrackId
-        ? marquee : null,
+        ? marquee : null) || pickBand(),
       floating,
     });
   }
