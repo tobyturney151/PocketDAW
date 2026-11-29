@@ -16084,7 +16084,9 @@ function abletonNotes(files) {
 }
 
 function describeAudio(report) {
-  const glitch = report.badTimes ? ` \u00b7 ${report.badTimes} bad note times` : '';
+  const state = report.context && report.context !== 'running' && report.context !== 'none' ? ` \u00b7 audio ${report.context}` : '';
+  const renewed = report.renewals ? ` \u00b7 audio rebuilt ${report.renewals}\u00d7` : '';
+  const glitch = `${report.badTimes ? ` \u00b7 ${report.badTimes} bad note times` : ''}${state}${renewed}`;
   const room = report.reverb === 'response' ? ' \u00b7 reverb from a recording' : '';
   if (report.route === 'media') {
     const restarts = report.recoveries ? ` \u00b7 restarted ${report.recoveries}\u00d7` : '';
@@ -17829,9 +17831,19 @@ function createTransport({
     heardFrom = anchorTime;
     ensureMap();
     scheduledUpTo = anchorTick;
-    announceResume();
+    joinPartWay();
     tick();
     timer = timers.setInterval(tick, intervalMs);
+  }
+
+  // Joining part-way (lanes, notes under way) is extra: if it fails, play goes on from the start point anyway, rather
+  // than stopping before the timer starts and leaving the transport "playing" with nothing scheduled.
+  function joinPartWay() {
+    try {
+      announceResume();
+    } catch (err) {
+      if (globalThis.console && console.warn) console.warn('PocketDAW: joining part-way failed', err);
+    }
   }
 
   
@@ -17863,7 +17875,7 @@ function createTransport({
     loopedSection = mode === 'section' ? getSectionId() : null;
     ensureMap();
     scheduledUpTo = anchorTick;
-    announceResume();
+    joinPartWay();
     tick();
   }
 
@@ -18482,6 +18494,7 @@ const PREVIEW_SECONDS = 2;
 const PREVIEW_FADE = 0.4;
 
 const MASTER_LEVEL = 0.6;
+const PLAY_LOAD_WAIT_MS = 12000; // the longest Play waits for sounds before starting with the tracks that are ready
 const RESET_FADE_SECONDS = 0.015; // the master's fade when another song is opened
 
 function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers , doc = globalThis.document, preferMedia = true , onOutputFallback, output: providedOutput = null, takeCue, onPlayingChange, vocals = vocalRenderer }) {
@@ -19822,15 +19835,31 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
       .catch(() => {});
   }
 
+  // Play waits for every track's sounds. Stop (or a reset) while they load cancels the start (`starting`, `playTicket`):
+  // before, the button showed Stop with nothing moving, a second tap started play again, and Stop came too late.
+  let playTicket = 0;
+  let starting = false;
   async function play({ at = null } = {}) {
-    
+    const ticket = ++playTicket;
+    starting = true;
     if (output.setActive) output.setActive(true);
     if (onPlayingChange) onPlayingChange(true);
-    await ensureAll();
+    try {
+      // Sounds that still haven't arrived after PLAY_LOAD_WAIT_MS (a stalled download) don't hold play back for ever:
+      // it starts with the tracks that are ready, and the others join as their sounds arrive.
+      let late = false;
+      await Promise.race([ensureAll(), new Promise((resolve) => setTimeout(() => { late = true; resolve(); }, PLAY_LOAD_WAIT_MS))]);
+      if (late && ticket === playTicket) status('late', {});
+    } finally {
+      if (ticket === playTicket) starting = false;
+    }
+    if (ticket !== playTicket) return;
     transport.play({ at });
   }
 
   function stop({ at = null } = {}) {
+    playTicket += 1;
+    starting = false;
     transport.stop({ at });
     if (output.setActive) output.setActive(false);
     if (onPlayingChange) onPlayingChange(false);
@@ -19885,6 +19914,9 @@ function createEngine({ ctx, getSong, getSectionId, fetchAudio, onStatus, timers
       return Promise.all(pending).catch(() => {});
     },
     
+    get starting() {
+      return starting;
+    },
     get sweepMode() {
       return sweepMode(ctx);
     },
@@ -19930,6 +19962,10 @@ function ringerSwitchApplies({ nav = globalThis.navigator } = {}) {
   return Boolean(iOS) && !(nav && nav.audioSession);
 }
 
+const RESUME_WAIT_MS = 1200; // how long a tap waits for resume() before treating the context as stuck
+const CLOCK_WAIT_MS = 1400; // how long the clock may take to start moving after Play
+const CLOCK_NEED_SECONDS = 0.1; // how far it must move to count as running
+
 function createAudioSession({
   AudioContextClass = globalThis.AudioContext || globalThis.webkitAudioContext,
   doc = globalThis.document,
@@ -19955,25 +19991,72 @@ function createAudioSession({
       }
     }
     if (typeof ctx.addEventListener === 'function') {
-      ctx.addEventListener('statechange', () => {
-        if (ctx.state === 'running') onResume && onResume();
-        else if (ctx.state === 'interrupted' || ctx.state === 'suspended') onSuspend && onSuspend(ctx.state);
+      const made = ctx;
+      made.addEventListener('statechange', () => {
+        if (made !== ctx) return; // a context let go (renew): its closing is no news
+        if (made.state === 'running') onResume && onResume();
+        else if (made.state === 'interrupted' || made.state === 'suspended') onSuspend && onSuspend(made.state);
       });
     }
     return ctx;
   }
 
   let primed = false;
+  let renewals = 0;
+
+  // iOS Safari can leave a context whose clock stands still: it says 'running' (or stays 'interrupted') but
+  // currentTime doesn't move and nothing sounds, and resume() may never answer. It follows another tab with sound
+  // closing, a call or Siri, or coming back from the background (WebKit bugs 276687, 263627, 273511, 281566); it can
+  // last across a reload. So nothing here waits on resume() for ever, `clockMoving` checks the clock against the wall,
+  // `revive` tries suspend() then resume() (the known way out), and `renew` lets the context go so the next tap makes
+  // a fresh one.
+  const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const settle = (promise, ms) => Promise.race([Promise.resolve(promise).catch(() => {}), pause(ms)]);
+  const wallSeconds = () => (globalThis.performance && performance.now ? performance.now() : Date.now()) / 1000;
+
+  // True once the clock has moved CLOCK_NEED_SECONDS; false if it hasn't within `within` ms.
+  async function clockMoving(c = ctx, within = CLOCK_WAIT_MS) {
+    if (!c || typeof c.currentTime !== 'number') return true;
+    const from = c.currentTime;
+    const until = wallSeconds() + within / 1000;
+    while (wallSeconds() < until) {
+      await pause(80);
+      if (c.state === 'closed') return false;
+      if (c.currentTime - from >= CLOCK_NEED_SECONDS) return true;
+    }
+    return c.currentTime - from >= CLOCK_NEED_SECONDS;
+  }
+
+  async function revive() {
+    const c = ctx;
+    if (!c) return false;
+    if (typeof c.suspend === 'function') await settle(c.suspend(), 400);
+    if (typeof c.resume === 'function') await settle(c.resume(), 700);
+    return clockMoving(c, 800);
+  }
+
+  function renew() {
+    const old = ctx;
+    ctx = null;
+    primed = false;
+    renewals += 1;
+    if (old && typeof old.close === 'function') {
+      try { Promise.resolve(old.close()).catch(() => {}); } catch (e) {  }
+    }
+  }
 
   async function unlock() {
     requested = requestPlaybackSession(nav);
-    const c = createContext();
+    let c = createContext();
     if (!c) return null;
-    if (c.state !== 'running' && typeof c.resume === 'function') {
-      try {
-        await c.resume();
-      } catch (e) {
-      }
+    if (c.state !== 'running' && typeof c.resume === 'function') await settle(c.resume(), RESUME_WAIT_MS);
+    // Still 'interrupted' after a tap (iOS): start a fresh context, which this tap is allowed to start, and let the old
+    // one go. ('suspended' is left alone: it is also what a context is before any tap.)
+    if (c.state === 'interrupted') {
+      renew();
+      c = createContext();
+      if (!c) return null;
+      if (c.state !== 'running' && typeof c.resume === 'function') await settle(c.resume(), RESUME_WAIT_MS);
     }
     if (!primed && c.state === 'running') {
       primed = true;
@@ -20008,6 +20091,7 @@ function createAudioSession({
       type: session ? session.type : null,
       state: session ? session.state : null,
       context: ctx ? ctx.state : 'none',
+      renewals,
     };
   }
 
@@ -20027,6 +20111,9 @@ function createAudioSession({
     },
     createContext,
     unlock,
+    clockMoving,
+    revive,
+    renew,
     report,
     get state() {
       return ctx ? ctx.state : unavailable ? 'unavailable' : 'idle';
@@ -22676,7 +22763,7 @@ function expandRemoteSong(doc) {
   return song;
 }
 
-const BUILD_STAMP = '2026-11-29 13:25';
+const BUILD_STAMP = '2026-11-29 14:30';
 
 function mountApp(root, options = {}) {
   const store = createStore(options.song);
@@ -22865,7 +22952,9 @@ function mountApp(root, options = {}) {
   });
 
   function onEngineStatus(kind, detail) {
-    if (kind === 'fallback') {
+    if (kind === 'late') {
+      flash('Some sounds are still loading. Playing without them for now.', 5000);
+    } else if (kind === 'fallback') {
       flash(`${detail.kit}: ${detail.files.length} sample${detail.files.length > 1 ? 's' : ''} not found, using stand-ins`);
     } else if (kind === 'error') {
       flash(`Couldn't load ${detail.kit}`);
@@ -22878,6 +22967,7 @@ function mountApp(root, options = {}) {
   async function ensureEngine() {
     const ctx = await session.unlock();
     if (!ctx) return null;
+    if (engine && engine.ctx !== ctx) retireEngine(); // the session started a fresh context: the old one was stuck
     if (!engine) {
       const { fetchAudio } = createSampleFetcher({ ctx, content });
       engine = createEngine({
@@ -22928,12 +23018,62 @@ function mountApp(root, options = {}) {
     if (auditionFn) auditionFn(midi);
     ensureEngine()
       .then((eng) => {
-        if (eng) eng.audition(store.state.view.activeTrackId, midi);
+        if (!eng) return;
+        eng.audition(store.state.view.activeTrackId, midi);
+        // only a context that says it is running can be stuck; a suspended one just hasn't had its tap yet
+        if (eng.ctx && eng.ctx.state === 'running') watchClock(eng);
       })
       .catch((err) => reportError(err, 'audition'));
   }
 
+  // The sound engine and its output, let go (the context they were built on is stuck or gone). The next tap builds
+  // them again on the session's context.
+  function retireEngine() {
+    const old = engine;
+    engine = null;
+    warmed = false;
+    if (old) {
+      try { old.dispose(); } catch (err) {  }
+    }
+    output = null;
+    outputCtx = null;
+  }
+
+  // After Play or a note tap, the audio clock must move. If it stands still (the iOS fault described at
+  // createAudioSession), the session tries to revive it; failing that, play stops, the context is let go, and the next
+  // tap of Play builds the sound afresh on a new one.
+  let clockCheck = null;
+  let stuckShown = false;
+  function watchClock(eng) {
+    if (clockCheck || !eng || !session.clockMoving) return clockCheck;
+    clockCheck = (async () => {
+      if (await session.clockMoving(eng.ctx)) {
+        if (stuckShown) flash('Audio is back', 1500);
+        stuckShown = false;
+        return true;
+      }
+      if (engine !== eng) return false;
+      if (await session.revive()) {
+        flash('Audio restarted', 1500);
+        return true;
+      }
+      if (engine !== eng) return false;
+      eng.stop();
+      setPlaying(false);
+      retireEngine();
+      session.renew();
+      stuckShown = true;
+      flash("The phone's audio got stuck. Tap Play again to restart it.", 8000);
+      render();
+      return false;
+    })()
+      .catch(() => true)
+      .finally(() => { clockCheck = null; });
+    return clockCheck;
+  }
+
   let output = null;
+  let outputCtx = null; // the context `output` was made for
 
   
   
@@ -22942,7 +23082,13 @@ function mountApp(root, options = {}) {
     if (!session.createContext) return null;
     const ctx = session.createContext();
     if (!ctx) return null;
+    if (output && outputCtx !== ctx) {
+      // made for a context that has since been let go
+      try { output.dispose(); } catch (err) {  }
+      output = null;
+    }
     if (!output) {
+      outputCtx = ctx;
       output = createOutput(ctx, {
         
         preferMedia,
@@ -23008,10 +23154,18 @@ function mountApp(root, options = {}) {
       flash('Audio is not available here');
       return;
     }
-    if (eng.transport.playing) {
+    if (eng.transport.playing || eng.starting) {
       eng.stop();
     } else {
-      await eng.play();
+      const started = eng.play();
+      watchClock(eng);
+      // Sounds still loading after a moment (a slow connection): say so, rather than show Stop with nothing moving.
+      const slow = setTimeout(() => { if (engine === eng && eng.starting) flash('Loading sounds\u2026', 3000); }, 2500);
+      try {
+        await started;
+      } finally {
+        clearTimeout(slow);
+      }
     }
     setPlaying(eng.transport.playing);
   }
