@@ -18421,10 +18421,10 @@
       "name": "Signature Kit",
       "family": "drums",
       "kind": "drum",
-      "version": "1.1.0",
-      "file": "packs/sigkit-1_1_0.zip",
-      "bytes": 164162,
-      "crc32": 1966534609,
+      "version": "1.2.0",
+      "file": "packs/sigkit-1_2_0.zip",
+      "bytes": 164996,
+      "crc32": 3120402880,
       "license": {
         "spdx": "CC0-1.0",
         "source": "https://signaturesounds.org/",
@@ -18433,7 +18433,7 @@
       "manifest": {
         "id": "sigkit",
         "name": "Signature Kit",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "family": "drums",
         "kind": "drum",
         "shade": "rose",
@@ -18610,7 +18610,7 @@
             "rootNote": 84,
             "lo": 84,
             "hi": 84,
-            "gain": 0.1427,
+            "gain": 0.1558,
             "click": null
           },
           {
