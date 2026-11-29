@@ -1,7 +1,7 @@
 {
   "format": "pocketdaw.sample-catalog",
   "version": 1,
-  "built": "2026-11-28",
+  "built": "2026-11-29",
   "projects": [
     {
       "id": "p_remote_afro-latin-patterns",
@@ -2939,8 +2939,8 @@
       "id": "song_remote_house-1",
       "name": "House 1",
       "folder": "p_builtin_fullloops",
-      "version": "1.0.0",
-      "file": "samples/house-1-1_0_0.json",
+      "version": "1.0.1",
+      "file": "samples/house-1-1_0_1.json",
       "bytes": 1343,
       "bpm": 121,
       "key": 5,
@@ -3205,9 +3205,9 @@
       "id": "song_remote_house-2",
       "name": "House 2",
       "folder": "p_builtin_fullloops",
-      "version": "1.0.0",
-      "file": "samples/house-2-1_0_0.json",
-      "bytes": 1235,
+      "version": "1.0.1",
+      "file": "samples/house-2-1_0_1.json",
+      "bytes": 1237,
       "bpm": 121,
       "key": 5,
       "scaleId": "major",

@@ -18421,10 +18421,10 @@
       "name": "Signature Kit",
       "family": "drums",
       "kind": "drum",
-      "version": "1.0.0",
-      "file": "packs/sigkit-1_0_0.zip",
-      "bytes": 158725,
-      "crc32": 3696682275,
+      "version": "1.1.0",
+      "file": "packs/sigkit-1_1_0.zip",
+      "bytes": 164162,
+      "crc32": 1966534609,
       "license": {
         "spdx": "CC0-1.0",
         "source": "https://signaturesounds.org/",
@@ -18433,7 +18433,7 @@
       "manifest": {
         "id": "sigkit",
         "name": "Signature Kit",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "family": "drums",
         "kind": "drum",
         "shade": "rose",
@@ -18628,7 +18628,7 @@
             "rootNote": 86,
             "lo": 86,
             "hi": 86,
-            "gain": 0.2761,
+            "gain": 1.1812,
             "click": null
           },
           {
@@ -18637,7 +18637,7 @@
             "rootNote": 87,
             "lo": 87,
             "hi": 87,
-            "gain": 0.26,
+            "gain": 1.1042,
             "click": null
           },
           {
@@ -18646,7 +18646,7 @@
             "rootNote": 39,
             "lo": 39,
             "hi": 39,
-            "gain": 0.1681,
+            "gain": 0.7144,
             "click": null
           },
           {
@@ -18655,7 +18655,7 @@
             "rootNote": 88,
             "lo": 88,
             "hi": 88,
-            "gain": 0.2326,
+            "gain": 0.9846,
             "click": null
           },
           {
@@ -18664,7 +18664,7 @@
             "rootNote": 89,
             "lo": 89,
             "hi": 89,
-            "gain": 0.2778,
+            "gain": 1.1812,
             "click": null
           },
           {
@@ -18673,7 +18673,7 @@
             "rootNote": 90,
             "lo": 90,
             "hi": 90,
-            "gain": 0.2664,
+            "gain": 1.3977,
             "click": null
           },
           {
@@ -18682,7 +18682,7 @@
             "rootNote": 91,
             "lo": 91,
             "hi": 91,
-            "gain": 0.2537,
+            "gain": 1.1086,
             "click": null
           },
           {
