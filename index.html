@@ -724,6 +724,16 @@ html, body {
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
   z-index: 3;
 }
+.popmenu.popdock {
+  flex-direction: row;
+  width: auto;
+  max-width: calc(100% - 12px);
+  padding: 2px;
+  border-radius: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.popmenu.popdock .popitem { padding: 6px 9px; min-height: 32px; font-size: 13px; white-space: nowrap; flex: 0 0 auto; }
 .popitem {
   border: 0;
   border-radius: 8px;
@@ -4166,7 +4176,8 @@ function buildExampleSong(piece) {
       if (Number.isFinite(t.reverb) && t.reverb > 0) track.sends = { ...(track.sends || {}), reverb: t.reverb };
       const strum = storedStrum(t.strum);
       if (strum) track.strum = strum;
-      ['tremolo', 'echo', 'distortion', 'chorus', 'flanger', 'phaser'].forEach((fx) => {
+      // Each card's settings as the song stored them (the Arpeggiate card is `arp`). Older builds skip the ones they lack.
+      ['tremolo', 'echo', 'distortion', 'chorus', 'flanger', 'phaser', 'vibrato', 'arp', 'swing'].forEach((fx) => {
         if (t[fx] && typeof t[fx] === 'object') track[fx] = JSON.parse(JSON.stringify(t[fx]));
       });
       if (Array.isArray(t.effects) && t.effects.length) track.effects = JSON.parse(JSON.stringify(t.effects));
@@ -7124,6 +7135,7 @@ function shiftTrackOctave(song, trackId, direction) {
 }
 
 const TAP_SLOP = 7;
+const EDGE_DECIDE = 12; // px a drag from a note's stretch end travels before it counts as a stretch or a move
 const LONG_PRESS_MS = 480;
 
 function attachGestures({ canvas, store, getLayout, getScroll, setScroll, onChange, onDraw = null, audition, onLongPress, setMarquee = () => {}, setFloating = () => {}, timers = hostTimers(), chordFor = null, onPasteHere = null }) {
@@ -7560,8 +7572,10 @@ function attachGestures({ canvas, store, getLayout, getScroll, setScroll, onChan
 
     if (hasSelection) {
       const inSelection = selection.includes(hit.id);
+      const onEdge = isOnResizeHandle(layout, hit, p.x);
       drag = {
-        kind: isOnResizeHandle(layout, hit, p.x) ? 'resizeMany' : 'moveMany',
+        kind: onEdge ? 'resizeMany' : 'moveMany',
+        onEdge,
         startX: p.x,
         startY: p.y,
         note: hit,
@@ -7581,8 +7595,10 @@ function attachGestures({ canvas, store, getLayout, getScroll, setScroll, onChan
       return;
     }
 
+    const onEdge = isOnResizeHandle(layout, hit, p.x);
     drag = {
-      kind: isOnResizeHandle(layout, hit, p.x) ? 'resize' : 'move',
+      kind: onEdge ? 'resize' : 'move',
+      onEdge,
       startX: p.x,
       startY: p.y,
       note: hit,
@@ -7682,6 +7698,13 @@ function attachGestures({ canvas, store, getLayout, getScroll, setScroll, onChan
     if (drag.kind === 'moveMany' || drag.kind === 'resizeMany' || drag.kind === 'move' || drag.kind === 'resize') {
       drag.x = p.x;
       drag.y = p.y;
+      // Pressed on a note's stretch end: a stretch only goes sideways, so wait until the finger has shown which way
+      // it is going. Mostly up or down moves the notes instead, so the narrow end of a short note never traps a drag.
+      if (drag.onEdge && !drag.edgeDecided) {
+        if (Math.hypot(dx, dy) < EDGE_DECIDE) return;
+        drag.edgeDecided = true;
+        if (Math.abs(dy) > Math.abs(dx)) drag.kind = drag.kind === 'resizeMany' ? 'moveMany' : 'move';
+      }
       if (!drag.armedEdge && Math.hypot(p.x - drag.pressX, p.y - drag.pressY) > NOTE_EDGE_ARM) drag.armedEdge = true;
       applyNoteDrag(p);
       noteEdgeScroll(drag);
@@ -16230,18 +16253,57 @@ function midiImportSheet(store, onChange, midiImport) {
   ]);
 }
 
-function placeMenu({ left, right, top, bottom, menuW, menuH, width, height, minTop = 0, margin = 6, gap = 8 }) {
-  const maxX = Math.max(margin, width - menuW - margin);
-  const x = Math.max(margin, Math.min(maxX, (left + right) / 2 - menuW / 2));
+// Where a selection's menu goes: above the selection, below it, or beside it, the first that fits on screen. When
+// none does, the spot that leaves every selected note in reach: first the fewest selected notes hidden (a note
+// counts as hidden when the menu covers more than MENU_HIDES of it, too little left to grab), then the least of the
+// selected notes covered (`boxes`, one rectangle each), then the least of the other notes (`others`), then the least
+// of the selection's outline, then the nearest. A selection bigger than the screen keeps as much of itself in view
+// as the menu allows.
+const MENU_STEP = 8; // px between the spots tried when the menu can't go beside the selection
+const MENU_HIDES = 0.7; // share of a note the menu may cover before the note counts as out of reach
+function placeMenu({ left, right, top, bottom, menuW, menuH, width, height, minTop = 0, margin = 6, gap = 8, boxes = null, others = [] }) {
+  const minX = margin;
+  const maxX = Math.max(minX, width - menuW - margin);
   const minY = minTop + margin;
   const maxY = Math.max(minY, height - menuH - margin);
-  const above = top - menuH - gap;
-  const below = bottom + gap;
-  let y;
-  if (above >= minY) y = above;
-  else if (below <= maxY) y = below;
-  else y = Math.max(minY, Math.min(maxY, top)); // over the selection, on screen
-  return { x: Math.round(x), y: Math.round(Math.max(minY, Math.min(maxY, y))) };
+  const clampX = (x) => Math.max(minX, Math.min(maxX, x));
+  const clampY = (y) => Math.max(minY, Math.min(maxY, y));
+  const midX = clampX((left + right) / 2 - menuW / 2);
+  const midY = clampY((top + bottom) / 2 - menuH / 2);
+  const beside = [
+    [midX, top - menuH - gap], // above
+    [midX, bottom + gap], // below
+    [right + gap, midY], // right
+    [left - gap - menuW, midY], // left
+  ];
+  const fits = ([x, y]) => x >= minX && x <= maxX && y >= minY && y <= maxY;
+  const spot = beside.find(fits);
+  if (spot) return { x: Math.round(spot[0]), y: Math.round(spot[1]), lost: 0 };
+
+  const outline = { left, right, top, bottom };
+  const notes = boxes && boxes.length ? boxes : [outline];
+  const overlap = (x, y, b) => Math.max(0, Math.min(x + menuW, b.right) - Math.max(x, b.left))
+    * Math.max(0, Math.min(y + menuH, b.bottom) - Math.max(y, b.top));
+  const size = (b) => Math.max(1, (b.right - b.left) * (b.bottom - b.top));
+  const covered = (x, y, list) => list.reduce((sum, b) => sum + overlap(x, y, b), 0);
+  const lost = (x, y, list) => list.reduce((count, b) => count + (overlap(x, y, b) > MENU_HIDES * size(b) ? 1 : 0), 0);
+  const away = (x, y) => Math.hypot(Math.max(0, left - x - menuW, x - right), Math.max(0, top - y - menuH, y - bottom));
+  const steps = (lo, hi) => {
+    const out = [];
+    for (let v = lo; v < hi; v += MENU_STEP) out.push(v);
+    out.push(hi);
+    return out;
+  };
+  const before = (a, b) => {
+    for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) return a[i] < b[i];
+    return false;
+  };
+  let best = null;
+  steps(minY, maxY).forEach((y) => steps(minX, maxX).forEach((x) => {
+    const score = [lost(x, y, notes), covered(x, y, notes), covered(x, y, others), overlap(x, y, outline), away(x, y)];
+    if (!best || before(score, best.score)) best = { x, y, score };
+  }));
+  return { x: Math.round(best.x), y: Math.round(best.y), lost: best.score[0] };
 }
 
 function createPlayhead({
@@ -22162,7 +22224,7 @@ function expandRemoteSong(doc) {
   return song;
 }
 
-const BUILD_STAMP = '2026-11-28 16:15';
+const BUILD_STAMP = '2026-11-28 17:20';
 
 function mountApp(root, options = {}) {
   const store = createStore(options.song);
@@ -23275,7 +23337,7 @@ function mountApp(root, options = {}) {
     const items = [
       ['Move / Stretch', () => {
         store.setUi({ selectionMenu: false });
-        flash('Drag the notes to move them, or their right edge to stretch');
+        flash('Drag the notes to move them, or their right edge sideways to stretch');
         render();
       }],
       ['Copy', () => {
@@ -23311,14 +23373,40 @@ function mountApp(root, options = {}) {
     });
 
     popover.style.display = 'flex';
-    const { x, y } = placeMenu({
-      left, right, top, bottom,
+    // Each note's rectangle where it shows (right of the note names, under the ruler), so the menu can keep clear of
+    // the selected ones first and the rest after.
+    const gridW = canvas.clientWidth || 380;
+    const gridH = canvas.clientHeight || 600;
+    const shown = (n) => {
+      const r = l.rowByPitch.get(n.pitch);
+      if (!r) return null;
+      const box = {
+        left: Math.max(l.labelWidth, l.tickToX(n.start)),
+        right: Math.min(gridW, l.tickToX(n.start + n.duration)),
+        top: Math.max(HEADER_HEIGHT, HEADER_HEIGHT - scroll.y + r.y),
+        bottom: Math.min(gridH, HEADER_HEIGHT - scroll.y + r.y + r.height),
+      };
+      return box.right > box.left && box.bottom > box.top ? box : null;
+    };
+    const boxes = notes.map(shown).filter(Boolean);
+    const others = currentClip().notes.filter((n) => !wanted.has(n.id)).map(shown).filter(Boolean);
+    popover.classList.remove('popdock');
+    const { x, y, lost } = placeMenu({
+      left, right, top, bottom, boxes, others,
       menuW: popover.offsetWidth || 150,
       menuH: popover.offsetHeight || popover.children.length * 40 + 8,
-      width: canvas.clientWidth || 380,
-      height: canvas.clientHeight || 600,
+      width: gridW,
+      height: gridH,
       minTop: HEADER_HEIGHT,
     });
+    if (lost > 0) {
+      // Nowhere on the grid leaves every selected note in reach (the selection fills the screen): the menu becomes one
+      // row over the ruler, where there are no notes.
+      popover.classList.add('popdock');
+      popover.style.left = '6px';
+      popover.style.top = '0px';
+      return;
+    }
     popover.style.left = `${x}px`;
     popover.style.top = `${y}px`;
   }
