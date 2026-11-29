@@ -3655,7 +3655,7 @@
             "rootNote": 49,
             "lo": 49,
             "hi": 49,
-            "gain": 1.147,
+            "gain": 2.369,
             "click": null
           },
           {
@@ -3664,7 +3664,7 @@
             "rootNote": 52,
             "lo": 52,
             "hi": 52,
-            "gain": 1.639,
+            "gain": 3.3852,
             "click": null
           },
           {
@@ -3673,7 +3673,7 @@
             "rootNote": 53,
             "lo": 53,
             "hi": 53,
-            "gain": 1.0602,
+            "gain": 2.1897,
             "click": null
           },
           {
@@ -3682,7 +3682,7 @@
             "rootNote": 51,
             "lo": 51,
             "hi": 51,
-            "gain": 1.2739,
+            "gain": 2.6311,
             "click": null
           },
           {
@@ -3691,7 +3691,7 @@
             "rootNote": 22,
             "lo": 22,
             "hi": 22,
-            "gain": 0.5372,
+            "gain": 1.1095,
             "click": null
           },
           {
@@ -3700,7 +3700,7 @@
             "rootNote": 42,
             "lo": 42,
             "hi": 42,
-            "gain": 1.2592,
+            "gain": 2.6007,
             "click": null
           },
           {
@@ -3709,7 +3709,7 @@
             "rootNote": 44,
             "lo": 44,
             "hi": 44,
-            "gain": 0.2134,
+            "gain": 0.4408,
             "click": null
           },
           {
@@ -3718,7 +3718,7 @@
             "rootNote": 31,
             "lo": 31,
             "hi": 31,
-            "gain": 2.6004,
+            "gain": 5.3708,
             "click": null
           },
           {
@@ -3727,7 +3727,7 @@
             "rootNote": 32,
             "lo": 32,
             "hi": 32,
-            "gain": 4.9525,
+            "gain": 10.2288,
             "click": null
           },
           {
@@ -3736,7 +3736,7 @@
             "rootNote": 37,
             "lo": 37,
             "hi": 37,
-            "gain": 2.2668,
+            "gain": 4.6818,
             "click": null
           },
           {
@@ -3745,7 +3745,7 @@
             "rootNote": 40,
             "lo": 40,
             "hi": 40,
-            "gain": 1.2716,
+            "gain": 2.6263,
             "click": null
           },
           {
@@ -3754,7 +3754,7 @@
             "rootNote": 38,
             "lo": 38,
             "hi": 38,
-            "gain": 1.5144,
+            "gain": 3.1278,
             "click": null
           },
           {
@@ -3763,7 +3763,7 @@
             "rootNote": 50,
             "lo": 50,
             "hi": 50,
-            "gain": 0.9329,
+            "gain": 1.9268,
             "click": null
           },
           {
@@ -3772,7 +3772,7 @@
             "rootNote": 47,
             "lo": 47,
             "hi": 47,
-            "gain": 0.6519,
+            "gain": 1.3464,
             "click": null
           },
           {
@@ -3781,7 +3781,7 @@
             "rootNote": 45,
             "lo": 45,
             "hi": 45,
-            "gain": 0.7336,
+            "gain": 1.5152,
             "click": null
           },
           {
@@ -3790,7 +3790,7 @@
             "rootNote": 41,
             "lo": 41,
             "hi": 41,
-            "gain": 1.2619,
+            "gain": 2.6063,
             "click": null
           },
           {
@@ -3799,7 +3799,7 @@
             "rootNote": 36,
             "lo": 36,
             "hi": 36,
-            "gain": 0.9255,
+            "gain": 1.9115,
             "click": null
           }
         ]
@@ -18583,7 +18583,7 @@
             "rootNote": 46,
             "lo": 46,
             "hi": 46,
-            "gain": 0.148,
+            "gain": 0.3022,
             "click": null
           },
           {
@@ -18592,7 +18592,7 @@
             "rootNote": 42,
             "lo": 42,
             "hi": 42,
-            "gain": 0.1129,
+            "gain": 0.2305,
             "click": null
           },
           {
@@ -18601,7 +18601,7 @@
             "rootNote": 44,
             "lo": 44,
             "hi": 44,
-            "gain": 0.1659,
+            "gain": 0.3387,
             "click": null
           },
           {
@@ -18610,7 +18610,7 @@
             "rootNote": 84,
             "lo": 84,
             "hi": 84,
-            "gain": 0.1558,
+            "gain": 0.3181,
             "click": null
           },
           {
@@ -18619,7 +18619,7 @@
             "rootNote": 85,
             "lo": 85,
             "hi": 85,
-            "gain": 0.9242,
+            "gain": 0.4483,
             "click": null
           },
           {
@@ -18628,7 +18628,7 @@
             "rootNote": 86,
             "lo": 86,
             "hi": 86,
-            "gain": 1.1812,
+            "gain": 0.5731,
             "click": null
           },
           {
@@ -18637,7 +18637,7 @@
             "rootNote": 87,
             "lo": 87,
             "hi": 87,
-            "gain": 1.1042,
+            "gain": 0.5388,
             "click": null
           },
           {
@@ -18646,7 +18646,7 @@
             "rootNote": 39,
             "lo": 39,
             "hi": 39,
-            "gain": 0.7144,
+            "gain": 0.3538,
             "click": null
           },
           {
@@ -18655,7 +18655,7 @@
             "rootNote": 88,
             "lo": 88,
             "hi": 88,
-            "gain": 0.9846,
+            "gain": 0.4785,
             "click": null
           },
           {
@@ -18664,7 +18664,7 @@
             "rootNote": 89,
             "lo": 89,
             "hi": 89,
-            "gain": 1.1812,
+            "gain": 0.5753,
             "click": null
           },
           {
@@ -18673,7 +18673,7 @@
             "rootNote": 90,
             "lo": 90,
             "hi": 90,
-            "gain": 1.3977,
+            "gain": 0.6788,
             "click": null
           },
           {
@@ -18682,7 +18682,7 @@
             "rootNote": 91,
             "lo": 91,
             "hi": 91,
-            "gain": 1.1086,
+            "gain": 0.5375,
             "click": null
           },
           {
@@ -18691,7 +18691,7 @@
             "rootNote": 38,
             "lo": 38,
             "hi": 38,
-            "gain": 0.3397,
+            "gain": 0.6936,
             "click": null
           },
           {
@@ -18700,7 +18700,7 @@
             "rootNote": 92,
             "lo": 92,
             "hi": 92,
-            "gain": 0.4784,
+            "gain": 0.9768,
             "click": null
           },
           {
@@ -18709,7 +18709,7 @@
             "rootNote": 93,
             "lo": 93,
             "hi": 93,
-            "gain": 0.4502,
+            "gain": 0.9192,
             "click": null
           },
           {
@@ -18718,7 +18718,7 @@
             "rootNote": 94,
             "lo": 94,
             "hi": 94,
-            "gain": 0.5348,
+            "gain": 1.0919,
             "click": null
           },
           {
@@ -18727,7 +18727,7 @@
             "rootNote": 95,
             "lo": 95,
             "hi": 95,
-            "gain": 0.3489,
+            "gain": 0.7124,
             "click": null
           },
           {
@@ -18736,7 +18736,7 @@
             "rootNote": 96,
             "lo": 96,
             "hi": 96,
-            "gain": 0.2834,
+            "gain": 0.5786,
             "click": null
           },
           {
@@ -18745,7 +18745,7 @@
             "rootNote": 97,
             "lo": 97,
             "hi": 97,
-            "gain": 0.2787,
+            "gain": 0.569,
             "click": null
           },
           {
@@ -18754,7 +18754,7 @@
             "rootNote": 98,
             "lo": 98,
             "hi": 98,
-            "gain": 0.2692,
+            "gain": 0.5496,
             "click": null
           },
           {
@@ -18763,7 +18763,7 @@
             "rootNote": 36,
             "lo": 36,
             "hi": 36,
-            "gain": 0.2624,
+            "gain": 0.5358,
             "click": null
           },
           {
@@ -18772,7 +18772,7 @@
             "rootNote": 99,
             "lo": 99,
             "hi": 99,
-            "gain": 0.3224,
+            "gain": 0.6583,
             "click": null
           },
           {
@@ -18781,7 +18781,7 @@
             "rootNote": 100,
             "lo": 100,
             "hi": 100,
-            "gain": 0.2834,
+            "gain": 0.5786,
             "click": null
           },
           {
@@ -18790,7 +18790,7 @@
             "rootNote": 101,
             "lo": 101,
             "hi": 101,
-            "gain": 0.3161,
+            "gain": 0.6454,
             "click": null
           }
         ],
@@ -21920,7 +21920,7 @@
             "rootNote": 51,
             "lo": 51,
             "hi": 51,
-            "gain": 0.0535,
+            "gain": 0.1031,
             "click": null
           },
           {
@@ -21929,7 +21929,7 @@
             "rootNote": 59,
             "lo": 59,
             "hi": 59,
-            "gain": 0.0535,
+            "gain": 0.1031,
             "click": null
           },
           {
@@ -21938,7 +21938,7 @@
             "rootNote": 49,
             "lo": 49,
             "hi": 49,
-            "gain": 0.1282,
+            "gain": 0.2471,
             "click": null
           },
           {
@@ -21947,7 +21947,7 @@
             "rootNote": 57,
             "lo": 57,
             "hi": 57,
-            "gain": 0.1811,
+            "gain": 0.3491,
             "click": null
           },
           {
@@ -21956,7 +21956,7 @@
             "rootNote": 46,
             "lo": 46,
             "hi": 46,
-            "gain": 0.065,
+            "gain": 0.1253,
             "click": null
           },
           {
@@ -21965,7 +21965,7 @@
             "rootNote": 42,
             "lo": 42,
             "hi": 42,
-            "gain": 0.1422,
+            "gain": 0.2741,
             "click": null
           },
           {
@@ -21974,7 +21974,7 @@
             "rootNote": 44,
             "lo": 44,
             "hi": 44,
-            "gain": 0.1249,
+            "gain": 0.2407,
             "click": null
           },
           {
@@ -21983,7 +21983,7 @@
             "rootNote": 56,
             "lo": 56,
             "hi": 56,
-            "gain": 0.0556,
+            "gain": 0.1072,
             "click": null
           },
           {
@@ -21992,7 +21992,7 @@
             "rootNote": 25,
             "lo": 25,
             "hi": 25,
-            "gain": 0.1575,
+            "gain": 0.3036,
             "click": null
           },
           {
@@ -22001,7 +22001,7 @@
             "rootNote": 38,
             "lo": 38,
             "hi": 38,
-            "gain": 0.14,
+            "gain": 0.2699,
             "click": null
           },
           {
@@ -22010,7 +22010,7 @@
             "rootNote": 40,
             "lo": 40,
             "hi": 40,
-            "gain": 0.1665,
+            "gain": 0.3209,
             "click": null
           },
           {
@@ -22019,7 +22019,7 @@
             "rootNote": 50,
             "lo": 50,
             "hi": 50,
-            "gain": 0.1203,
+            "gain": 0.2319,
             "click": null
           },
           {
@@ -22028,7 +22028,7 @@
             "rootNote": 48,
             "lo": 48,
             "hi": 48,
-            "gain": 0.1203,
+            "gain": 0.2319,
             "click": null
           },
           {
@@ -22037,7 +22037,7 @@
             "rootNote": 47,
             "lo": 47,
             "hi": 47,
-            "gain": 0.1113,
+            "gain": 0.2145,
             "click": null
           },
           {
@@ -22046,7 +22046,7 @@
             "rootNote": 43,
             "lo": 43,
             "hi": 43,
-            "gain": 0.0702,
+            "gain": 0.1353,
             "click": null
           },
           {
@@ -22055,7 +22055,7 @@
             "rootNote": 45,
             "lo": 45,
             "hi": 45,
-            "gain": 0.1079,
+            "gain": 0.208,
             "click": null
           },
           {
@@ -22064,7 +22064,7 @@
             "rootNote": 41,
             "lo": 41,
             "hi": 41,
-            "gain": 0.1018,
+            "gain": 0.1962,
             "click": null
           },
           {
@@ -22073,7 +22073,7 @@
             "rootNote": 34,
             "lo": 34,
             "hi": 34,
-            "gain": 0.3527,
+            "gain": 0.6798,
             "click": null
           },
           {
@@ -22082,7 +22082,7 @@
             "rootNote": 36,
             "lo": 36,
             "hi": 36,
-            "gain": 0.2529,
+            "gain": 0.4875,
             "click": null
           },
           {
@@ -22091,7 +22091,7 @@
             "rootNote": 35,
             "lo": 35,
             "hi": 35,
-            "gain": 0.169,
+            "gain": 0.3258,
             "click": null
           }
         ]
@@ -25667,7 +25667,7 @@
             "rootNote": 49,
             "lo": 49,
             "hi": 49,
-            "gain": 0.2062,
+            "gain": 0.4563,
             "click": null
           },
           {
@@ -25676,7 +25676,7 @@
             "rootNote": 51,
             "lo": 51,
             "hi": 51,
-            "gain": 0.1707,
+            "gain": 0.3778,
             "click": null
           },
           {
@@ -25685,7 +25685,7 @@
             "rootNote": 46,
             "lo": 46,
             "hi": 46,
-            "gain": 0.0781,
+            "gain": 0.1728,
             "click": null
           },
           {
@@ -25694,7 +25694,7 @@
             "rootNote": 42,
             "lo": 42,
             "hi": 42,
-            "gain": 0.1442,
+            "gain": 0.3191,
             "click": null
           },
           {
@@ -25703,7 +25703,7 @@
             "rootNote": 56,
             "lo": 56,
             "hi": 56,
-            "gain": 0.3355,
+            "gain": 0.7425,
             "click": null
           },
           {
@@ -25712,7 +25712,7 @@
             "rootNote": 29,
             "lo": 29,
             "hi": 29,
-            "gain": 0.2822,
+            "gain": 0.6245,
             "click": null
           },
           {
@@ -25721,7 +25721,7 @@
             "rootNote": 38,
             "lo": 38,
             "hi": 38,
-            "gain": 0.3771,
+            "gain": 0.8346,
             "click": null
           },
           {
@@ -25730,7 +25730,7 @@
             "rootNote": 40,
             "lo": 40,
             "hi": 40,
-            "gain": 0.5643,
+            "gain": 1.2488,
             "click": null
           },
           {
@@ -25739,7 +25739,7 @@
             "rootNote": 50,
             "lo": 50,
             "hi": 50,
-            "gain": 0.2724,
+            "gain": 0.6028,
             "click": null
           },
           {
@@ -25748,7 +25748,7 @@
             "rootNote": 45,
             "lo": 45,
             "hi": 45,
-            "gain": 0.5539,
+            "gain": 1.2258,
             "click": null
           },
           {
@@ -25757,7 +25757,7 @@
             "rootNote": 35,
             "lo": 35,
             "hi": 35,
-            "gain": 0.7237,
+            "gain": 1.6016,
             "click": null
           },
           {
@@ -25766,7 +25766,7 @@
             "rootNote": 36,
             "lo": 36,
             "hi": 36,
-            "gain": 0.911,
+            "gain": 2.0161,
             "click": null
           }
         ]
@@ -31026,7 +31026,7 @@
             "rootNote": 49,
             "lo": 49,
             "hi": 49,
-            "gain": 2.9633,
+            "gain": 6.7885,
             "click": null
           },
           {
@@ -31035,7 +31035,7 @@
             "rootNote": 52,
             "lo": 52,
             "hi": 52,
-            "gain": 4.4659,
+            "gain": 10.2308,
             "click": null
           },
           {
@@ -31044,7 +31044,7 @@
             "rootNote": 51,
             "lo": 51,
             "hi": 51,
-            "gain": 1.7323,
+            "gain": 3.9685,
             "click": null
           },
           {
@@ -31053,7 +31053,7 @@
             "rootNote": 53,
             "lo": 53,
             "hi": 53,
-            "gain": 1.884,
+            "gain": 4.316,
             "click": null
           },
           {
@@ -31062,7 +31062,7 @@
             "rootNote": 59,
             "lo": 59,
             "hi": 59,
-            "gain": 1.3322,
+            "gain": 3.0519,
             "click": null
           },
           {
@@ -31071,7 +31071,7 @@
             "rootNote": 42,
             "lo": 42,
             "hi": 42,
-            "gain": 14.2831,
+            "gain": 32.7207,
             "click": null
           },
           {
@@ -31080,7 +31080,7 @@
             "rootNote": 22,
             "lo": 22,
             "hi": 22,
-            "gain": 3.0566,
+            "gain": 7.0023,
             "click": null
           },
           {
@@ -31089,7 +31089,7 @@
             "rootNote": 44,
             "lo": 44,
             "hi": 44,
-            "gain": 1.315,
+            "gain": 3.0125,
             "click": null
           },
           {
@@ -31098,7 +31098,7 @@
             "rootNote": 39,
             "lo": 39,
             "hi": 39,
-            "gain": 2.0792,
+            "gain": 4.7632,
             "click": null
           },
           {
@@ -31107,7 +31107,7 @@
             "rootNote": 37,
             "lo": 37,
             "hi": 37,
-            "gain": 2.6924,
+            "gain": 6.1679,
             "click": null
           },
           {
@@ -31116,7 +31116,7 @@
             "rootNote": 33,
             "lo": 33,
             "hi": 33,
-            "gain": 1.7343,
+            "gain": 3.9731,
             "click": null
           },
           {
@@ -31125,7 +31125,7 @@
             "rootNote": 40,
             "lo": 40,
             "hi": 40,
-            "gain": 0.6736,
+            "gain": 1.5431,
             "click": null
           },
           {
@@ -31134,7 +31134,7 @@
             "rootNote": 38,
             "lo": 38,
             "hi": 38,
-            "gain": 0.9344,
+            "gain": 2.1406,
             "click": null
           },
           {
@@ -31143,7 +31143,7 @@
             "rootNote": 50,
             "lo": 50,
             "hi": 50,
-            "gain": 0.7667,
+            "gain": 1.7564,
             "click": null
           },
           {
@@ -31152,7 +31152,7 @@
             "rootNote": 45,
             "lo": 45,
             "hi": 45,
-            "gain": 0.6753,
+            "gain": 1.547,
             "click": null
           },
           {
@@ -31161,7 +31161,7 @@
             "rootNote": 36,
             "lo": 36,
             "hi": 36,
-            "gain": 0.7466,
+            "gain": 1.7104,
             "click": null
           }
         ]
