@@ -6954,9 +6954,6 @@ function setTrackKit(song, trackId, kitId) {
         else delete h.note.home;
       });
     });
-    if (track.duck && track.duck.trigger && Number.isInteger(track.duck.trigger.lane)) {
-      track.duck.trigger.lane = place(track.duck.trigger.lane, null).midi;
-    }
   }
   
   let shifted = 0;
@@ -10622,18 +10619,18 @@ function collectDuckTriggers(song, section, secondsPerTick, duck) {
       for (let t = 0; t < total; t += PPQ) ticks.add(t);
       return;
     }
-    if (d.trigger === 'downbeat') {
-      for (let t = 0; t < total; t += sectionBarTicks(song, section)) ticks.add(t);
-      return;
-    }
-    const lane = d.trigger && typeof d.trigger === 'object' ? d.trigger.lane : null;
+    // Kick (anything that isn't Beat, as the card shows it): every note on a kick lane of any drum track, whichever
+    // kick it is: all seven of Signature Kit's kicks, Toby Wallys' Kick and Kick Soft, SonicPi's three, the 808's one.
+    // Older songs stored the lane of the kick they used (36, 96, 100); every stored lane means Kick.
     song.tracks.forEach((track) => {
-      if (kitById(track.kitId, track).kind !== 'drum') return;
+      const kit = kitById(track.kitId, track);
+      if (kit.kind !== 'drum') return;
       const clip = section.clips[track.id];
       if (!clip) return;
+      const kicks = kickLanes(kit);
       clip.notes.forEach((note) => {
         if (note.start >= total) return;
-        if (lane === null || lane === undefined || note.pitch === lane) ticks.add(note.start + swingShift(readSwing(track.swing), note.start));
+        if (kicks.has(note.pitch)) ticks.add(note.start + swingShift(readSwing(track.swing), note.start));
       });
     });
   });
@@ -10641,6 +10638,12 @@ function collectDuckTriggers(song, section, secondsPerTick, duck) {
 }
 
 const KICK_LANE = 36;
+
+// The lanes a kit marks as kicks; a kit that marks none counts lane 36, the General MIDI kick.
+function kickLanes(kit) {
+  const marked = (kit.lanes || []).filter((l) => l.group === 'kick').map((l) => l.midi);
+  return new Set(marked.length ? marked : [KICK_LANE]);
+}
 
 function availableLanes(song) {
   const out = [];
@@ -14982,7 +14985,7 @@ function duckCard(store, track, onChange, onLive) {
     { id: 'beat', label: 'Beat' },
     { id: 'kick', label: 'Kick' },
   ];
-  const currentTrigger = typeof duck.trigger === 'object' && duck.trigger ? 'kick' : duck.trigger;
+  const currentTrigger = duck.trigger === 'beat' ? 'beat' : 'kick';
   const toTrigger = (id) => (id === 'beat' ? 'beat' : { lane: KICK_LANE });
   const depth = fader({
     min: 0,
@@ -15004,6 +15007,7 @@ function duckCard(store, track, onChange, onLive) {
     onToggle: () => set('on', !duck.on),
   }, [
     chipRow('Trigger', triggers, currentTrigger, (id) => set('trigger', toTrigger(id))),
+    el('p', { class: 'fxsub', text: currentTrigger === 'beat' ? 'On every beat, kick or not.' : 'On every kick, any kick lane on any drum track.' }),
     el('div', { class: 'fxrow' }, [el('span', { class: 'fxlabel', text: 'Depth' }), depth]),
     chipRow('Release', DUCK_RELEASES, duck.release || '1/8', (id) => set('release', id)),
   ]);
@@ -15808,7 +15812,7 @@ function everyTrackCards(store, onChange, onLive) {
   const allOn = tracks.length > 0 && tracks.every((t) => t.duck && t.duck.on);
   const triggerOf = (t) => {
     const trigger = (t.duck || DEFAULT_DUCK).trigger;
-    return typeof trigger === 'object' && trigger ? 'kick' : trigger;
+    return trigger === 'beat' ? 'beat' : 'kick';
   };
   const duckCardEvery = fxCard('Duck', 'dips every track on its trigger', {
     on: allOn,
@@ -22763,7 +22767,7 @@ function expandRemoteSong(doc) {
   return song;
 }
 
-const BUILD_STAMP = '2026-11-29 14:30';
+const BUILD_STAMP = '2026-11-29 22:45';
 
 function mountApp(root, options = {}) {
   const store = createStore(options.song);
