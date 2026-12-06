@@ -2704,10 +2704,10 @@
       "name": "Beach Rocks",
       "family": "drums",
       "kind": "drum",
-      "version": "1.0.0",
-      "file": "packs/beachrocks-1_0_0.zip",
-      "bytes": 276495,
-      "crc32": 2926609358,
+      "version": "1.1.0",
+      "file": "packs/beachrocks-1_1_0.zip",
+      "bytes": 281256,
+      "crc32": 3489460963,
       "license": {
         "spdx": "CC0-1.0",
         "source": "https://signaturesounds.org/",
@@ -2716,7 +2716,7 @@
       "manifest": {
         "id": "beachrocks",
         "name": "Beach Rocks",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "family": "drums",
         "kind": "drum",
         "shade": "silver",
@@ -2871,6 +2871,11 @@
           {
             "midi": 63,
             "label": "Rock 28",
+            "group": "perc"
+          },
+          {
+            "midi": 64,
+            "label": "Kick Rock",
             "group": "perc"
           }
         ],
@@ -3125,6 +3130,15 @@
             "lo": 63,
             "hi": 63,
             "gain": 0.6689,
+            "click": null
+          },
+          {
+            "file": "beachrocks/64-kickrock.m4a",
+            "placeholder": "clave",
+            "rootNote": 64,
+            "lo": 64,
+            "hi": 64,
+            "gain": 1.4411,
             "click": null
           }
         ],
